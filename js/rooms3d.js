@@ -498,6 +498,51 @@
     return { W: 37.2, D: 24, H: 3, view: [0.42, 0.95, 1.0], fit: 0.43, target: [0, 0, 0.5] };
   }
 
+  // public garden terrace of the coffee shop, about 36 m², on the west side of the café building (layout as in the 3D model)
+  B.cafeGarden = function (g) {
+    var W = 5.65, D = 6.4, xw = 2.875;   // deck centred on 0,0; the café wall stands at x = 2.875
+    box(g, 8.6, 0.25, 8.0, -0.4, -0.3, 0.1, K.slab).castShadow = false;                 // site cut out as a slab
+    box(g, 7.7, 0.05, 8.0, 0.05, -0.05, 0.1, 0x5f7f45).castShadow = false;             // lawn
+    box(g, 0.9, 0.04, 8.0, -4.25, -0.05, 0.1, 0x8e9093).castShadow = false;            // edge of the car park beyond the hedge
+    // wooden deck with planks
+    box(g, W, 0.08, D, 0, 0, 0, 0x9c7a4f);
+    for (var px = -W / 2 + 0.07; px < W / 2; px += 0.15) box(g, 0.13, 0.02, D - 0.04, px, 0.08, 0, K.deck);
+    // hedge on low timber planters along the west and north edges
+    [[0.5, 6.9, -3.075, -0.25], [W + 0.5, 0.5, -0.25, -3.45]].forEach(function (h) {
+      box(g, h[0], 0.45, h[1], h[2], 0, h[3], K.pot); box(g, h[0] - 0.1, 0.55, h[1] - 0.1, h[2], 0.45, h[3], K.plant);
+    });
+    // west wall of the café building: glazed double door, two windows, teal canopy and sign
+    var WC = 0xe4e0d8, FRM = 0x3a424a, H = 3.3, z0 = -3.45, z1 = 3.8;
+    function wallZ(a, b, y0, y1) { box(g, 0.3, y1 - y0, b - a, xw + 0.15, y0, (a + b) / 2, WC); }
+    wallZ(z0, -2.95, 0, H); wallZ(-1.45, -0.7, 0, H); wallZ(1.1, 1.65, 0, H); wallZ(3.15, z1, 0, H);
+    wallZ(-2.95, -1.45, 0, 0.8); wallZ(-2.95, -1.45, 2.4, H); wallZ(1.65, 3.15, 0, 0.8); wallZ(1.65, 3.15, 2.4, H); wallZ(-0.7, 1.1, 2.45, H);
+    box(g, 0.32, 0.06, z1 - z0, xw + 0.15, H, (z0 + z1) / 2, K.wallCut);
+    box(g, 0.04, 2.35, 1.7, xw + 0.05, 0.05, 0.2, K.glass, { glass: true });
+    [-0.7, 0.2, 1.1].forEach(function (z) { box(g, 0.1, 2.45, 0.06, xw + 0.05, 0, z, FRM); }); box(g, 0.1, 0.06, 1.8, xw + 0.05, 2.4, 0.2, FRM);
+    [-2.2, 2.4].forEach(function (zc) {
+      box(g, 0.04, 1.6, 1.5, xw + 0.05, 0.8, zc, K.glass, { glass: true });
+      [-0.75, 0.75].forEach(function (o) { box(g, 0.1, 1.6, 0.06, xw + 0.05, 0.8, zc + o, FRM); }); box(g, 0.1, 0.06, 1.5, xw + 0.05, 0.8, zc, FRM); box(g, 0.1, 0.06, 1.5, xw + 0.05, 2.34, zc, FRM);
+    });
+    quad(g, [xw, 2.75, -1.2], [xw, 2.75, 1.6], [xw - 1.6, 2.45, 1.6], [xw - 1.6, 2.45, -1.2], 0x2b6f77);
+    var cv = document.createElement('canvas'); cv.width = 1024; cv.height = 180; var x = cv.getContext('2d');
+    x.fillStyle = '#2b6f77'; x.fillRect(0, 0, 1024, 180); x.fillStyle = '#ffffff'; x.font = '600 96px Helvetica, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('CAFÉ GARDEN', 512, 96);
+    var sg = new T.Mesh(new T.PlaneGeometry(1.8, 0.32), new T.MeshBasicMaterial({ map: new T.CanvasTexture(cv) })); sg.position.set(xw - 0.04, 2.95, 0.2); sg.rotation.y = -Math.PI / 2; g.add(sg);
+    // a glimpse of the take-away café behind the glass
+    box(g, 3, 0.02, 7, xw + 1.8, 0, 0.2, 0xecdcb4).castShadow = false; box(g, 0.6, 1.05, 3.0, xw + 2.6, 0, 0.6, K.oak);
+    // five bistro tables with two chairs each, two parasols, a standing ledge along the wall
+    var t = sub(g, 0, 0, 0); t.position.y = 0.1;
+    [[-1.525, -2.2], [0.475, -2.2], [-1.525, 0.2], [0.475, 0.2], [-1.525, 2.5]].forEach(function (p, i) {
+      bistro(t, p[0], p[1], 0.4); chair(t, p[0] - 0.7, p[1], Math.PI / 2, 0xd9c39a, true); chair(t, p[0] + 0.7, p[1], -Math.PI / 2, 0xd9c39a, true);
+      if (i === 0 || i === 3) { cyl(t, 0.03, 2.1, p[0], 0, p[1], K.steel, 8); var um = new T.Mesh(new T.ConeGeometry(1.2, 0.35, 10), mat(i ? 0x2b6f77 : 0xd9a21f)); um.position.set(p[0], 2.27, p[1]); um.castShadow = true; t.add(um); }
+    });
+    box(t, 0.6, 0.05, 2.4, 2.175, 1.05, -2.1, K.oak); box(t, 0.05, 1.05, 2.2, 2.175, 0, -2.1, K.steel);
+    // guests
+    sitter(t, -2.225, -2.2, Math.PI / 2, K.coral); sitter(t, 1.175, 0.2, -Math.PI / 2, K.plum); sitter(t, -0.825, 2.5, -Math.PI / 2, K.mustard);
+    person(t, 1.7, -2.4, Math.PI / 2, K.teal); person(t, 1.9, 1.4, -Math.PI / 2, K.coral);
+    tag(g, 'Café garden · about 36 m²', -0.6, 3.8, 0.2, 0.36);
+    return { W: 9, D: 8, H: 3.3, view: [-0.85, 0.8, 0.62], fit: 0.72, target: [0, 0.6, 0.1] };
+  };
+
   // café inside on the choir platform, 6.6 × 7.2 m
   B.cafeIn = function (g) {
     var W = 6.6, D = 7.2, H = 4.6;

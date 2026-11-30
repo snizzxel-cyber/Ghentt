@@ -443,6 +443,9 @@
     { key: 'takeaway', cat: 'cafe', name: 'Take-away café', count: '1×', lv: 'Ground floor, new building', dims: ['9.8 × 6.8', 'm'], area: ['58', 'm² + storage 5.3'], h: ['2.7', 'm'], model: 'Take-away café',
       p: 'The café on the ground floor of the new building opens to the street. It is the small paying commercial tenant of the house.',
       f: ['3.4 m counter with display, back bar, coffee machine', 'Seven bistro tables with 14 seats', 'Storage room of about 5 m², EI60 fire door', 'Shop window to the street'], who: 'For students, neighbours and commuters on their way to the station.' },
+    { key: 'cafeGarden', cat: 'cafe', name: 'Café garden', count: '1×', lv: 'Ground floor, west side', dims: ['5.65 × 6.4', 'm'], area: ['≈ 36', 'm²'], h: ['open air', ''], model: 'Take-away café',
+      p: 'The public terrace of the coffee shop, on the garden side, reached through a glazed double door. A hedge screens it from the car park.',
+      f: ['Timber deck on the lawn', 'Five bistro tables with ten seats, two parasols', 'Standing ledge along the wall'], who: '' },
     { key: 'bath', cat: 'serv', name: 'Bathroom (women and men)', count: '4×', lv: 'Levels +2 and +3', dims: ['5.2 × 3.35', 'm'], area: ['≈ 16.7', 'm²'], h: ['2.4', 'm'], model: 'Toilets and showers, women, level +2',
       p: 'The bathrooms are in the café building, reached across the bridge and the glazed wing. Each level has one room for women and one for men.',
       f: ['Three toilet cubicles', 'Three washbasins with mirror', 'Two walk-in showers with glass screens', 'Per level: 4 showers for 10 rooms'], who: 'For the residents of that level. Level +4 has no toilets; the nearest are one lift stop down.' },
@@ -496,7 +499,7 @@
     var LOC = {
       student: function (r) { return r.type === 'student'; }, studysm: function (r) { return r.type === 'studysm'; },
       commkitchen: function (r) { return r.type === 'commkitchen'; }, terraceS: function (r) { return /about 14/.test(r.name); },
-      library: function (r) { return r.type === 'library2' || r.type === 'stacks'; }, hallEvents: function (r) { return r.type === 'library2'; }, hallReception: function (r) { return r.type === 'library2'; },
+      library: function (r) { return r.type === 'library2' || r.type === 'stacks'; }, hallEvents: function (r) { return r.type === 'library2'; }, hallReception: function (r) { return r.type === 'library2'; }, cafeGarden: function () { return false; },
       cafeIn: function (r) { return /^Café inside/.test(r.name); }, takeaway: function (r) { return r.type === 'takeaway'; },
       bath: function (r) { return /^wc3/.test(r.type); }, lobby: function (r) { return r.type === 'lobby'; },
       locker: function (r) { return r.type === 'locker'; }, bikes: function (r) { return r.type === 'bikes'; }
@@ -530,6 +533,7 @@
         sv += faces(o.b).map(function (f) { return poly(f, 'fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.32)" stroke-width=".6" vector-effect="non-scaling-stroke"'); }).join('');
       });
       var hl = R.filter(function (o) { return hit(o.r); }).sort(byDepth);
+      if (t.key === 'cafeGarden') hl.push({ r: {}, b: [-16.2, -10.55, -11.6, -5.2, 0, 0.4] });   // the garden is not a room in the data
       sv += '<g class="hl">' + hl.map(function (o) {
         return faces(o.b).map(function (f, i) { return poly(f, 'style="fill:' + col + '" fill-opacity="' + [0.7, 0.85, 1][i] + '" stroke="#fff" stroke-width=".9" vector-effect="non-scaling-stroke"'); }).join('');
       }).join('') + '</g>';
