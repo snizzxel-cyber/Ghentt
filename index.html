@@ -484,10 +484,9 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
       <div>
         <p class="eyebrow">Redemptorist Church · Voskenslaan, Ghent · Scenario S7</p>
         <h1 style="margin-top:18px">The Study Chapel</h1>
-        <p class="lead">A church from 1930, empty since 2016, becomes a public place again. A library and a café on the ground floor, study rooms and 20 student rooms above, and a shared kitchen with a roof terrace at the top.</p>
+        <p class="lead">A church from 1930 becomes a public library and café, with study rooms and 20 student rooms above.</p>
         <div class="hero-cta">
-          <button class="btn primary" type="button" data-tour="s7">▶ Watch the fly-through</button>
-          <a class="btn" href="#floors">Floor plans</a>
+          <a class="btn primary" href="#floors">Floor plans</a>
           <a class="btn" href="#investors">For investors</a>
         </div>
       </div>
@@ -496,7 +495,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
         <div class="fact"><b class="num">18</b><span><i><span class="sw" style="--c:var(--c-learn)"></span>study rooms (14 on level +1, 4 on the ground floor)</i></span></div>
         <div class="fact"><b class="num">≈ 210 m²</b><span><i><span class="sw" style="--c:var(--c-pub)"></span>reading hall in the nave</i></span></div>
         <div class="fact"><b class="num">≈ 130 m²</b><span><i><span class="sw" style="--c:var(--c-comm)"></span>community kitchen under the ridge</i></span></div>
-        <div class="fact"><b class="num">14 + 67 m²</b><span><i><span class="sw" style="--c:var(--c-comm)"></span>two roof terraces</i></span></div>
+        <div class="fact"><b class="num">36 + 14 m²</b><span><i><span class="sw" style="--c:var(--c-comm)"></span>café garden and roof terrace</i></span></div>
         <div class="fact"><b class="num">≈ 60</b><span><i><span class="sw" style="--c:var(--c-serv)"></span>bicycle places in the new building</i></span></div>
       </div>
     </div>
@@ -518,16 +517,15 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
           </div></div>
         <button class="btn small" type="button" id="btnRotate" aria-pressed="true">Rotate: on</button>
         <button class="btn small" type="button" id="btnLabels" aria-pressed="false">Labels: off</button>
+        <div class="ctl"><label id="lblHall">Hall</label>
+          <div class="seg" role="group" aria-labelledby="lblHall" id="segHall">
+            <button type="button" data-hall="library" aria-pressed="true">Library</button><button type="button" data-hall="events" aria-pressed="false">Events</button><button type="button" data-hall="reception" aria-pressed="false">Reception</button>
+          </div></div>
         <span class="grow"></span>
-        <button class="btn small primary" type="button" data-tour="s7">▶ Fly-through</button>
-        <button class="btn small" type="button" data-tour="s7walk">▶ Room walk · 12 stops</button>
-        <button class="btn small" type="button" data-tour="s7explode">▶ Drone show</button>
-        <a class="btn small" href="model.html#scen=s7" target="_blank" rel="noopener">Full model ↗</a>
       </div>
     </div>
     <div class="model-note">
-      <span>Drag: rotate · scroll: zoom · right-drag: pan · click: select a part</span>
-      <span>Any room can be entered straight from the <a href="#floors">floor plans</a>.</span>
+      <span>Drag: rotate · scroll: zoom · right-drag: pan</span>
     </div>
   </div>
 </section>
@@ -540,21 +538,21 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
       <div class="usp-step usp-intro is-on" data-step="0">
         <p class="eyebrow">Why it works</p>
         <h2 id="whyTitle">A library you can live above</h2>
-        <p>A church from 1930 stays one open public space at street level, and a whole student house is folded into its upper floors. Scroll, and the building comes apart layer by layer.</p>
+        <p>A public hall at street level, a student house above it. Scroll to take the building apart.</p>
         <dl class="usp-stats">
           <div><dt>homes</dt><dd>20</dd></div>
           <div><dt>study rooms</dt><dd>18</dd></div>
           <div><dt>reading hall</dt><dd>208 m²</dd></div>
-          <div><dt>kitchen and terraces</dt><dd>213 m²</dd></div>
+          <div><dt>kitchen and terrace</dt><dd>146 m²</dd></div>
           <div><dt>ramps</dt><dd>0</dd></div>
           <div><dt>church, kept open</dt><dd>1</dd></div>
         </dl>
       </div>
-      <div class="usp-step" data-step="1"><p class="usp-lv" style="--c:var(--c-pub)">Ground floor · ±0.00 m</p><h3>The nave stays public</h3><p>No walls in the nave at street level. A 208 m² reading hall on the original tiled floor, open to the whole neighbourhood, with a café in the old choir.</p></div>
-      <div class="usp-step" data-step="2"><p class="usp-lv" style="--c:var(--c-learn)">Level +1 · 2.90 m</p><h3>Eighteen rooms to focus</h3><p>Fourteen study rooms sit on the old aisle galleries and look through the arcade into the reading hall. Four more are on the ground floor.</p></div>
-      <div class="usp-step" data-step="3"><p class="usp-lv" style="--c:var(--c-live)">Levels +2 and +3 · 5.60 and 9.00 m</p><h3>Home is above the books</h3><p>Twenty student rooms rest on the arcade arches. On level +2 every room reaches out under the old aisle roof into an alcove with its own roof window, about 19 m² in all.</p></div>
-      <div class="usp-step" data-step="4"><p class="usp-lv" style="--c:var(--c-comm)">Level +4 · 12.30 m</p><h3>Dinner under the ridge</h3><p>No bedrooms in the attic. Instead one 132 m² kitchen for all residents, a terrace cut into the red tile roof, and 67 m² more on top of the café building.</p></div>
-      <div class="usp-step" data-step="5"><p class="usp-lv" style="--c:var(--c-circ)">Every level</p><h3>Zero ramps, one lift</h3><p>Every new floor meets the church at exactly the same height: 2.90, 5.60, 9.00 and 12.30 m. One lift in the glazed wing stops on all five levels.</p></div>
+      <div class="usp-step" data-step="1"><p class="usp-lv" style="--c:var(--c-pub)">Ground floor · ±0.00 m</p><h3>The nave stays public</h3><p>A 208 m² reading hall on the original tiled floor, with a café in the choir. In the holidays it becomes an event or reception hall.</p></div>
+      <div class="usp-step" data-step="2"><p class="usp-lv" style="--c:var(--c-learn)">Level +1 · 2.90 m</p><h3>Eighteen rooms to focus</h3><p>14 study rooms on the aisle galleries, 4 more on the ground floor.</p></div>
+      <div class="usp-step" data-step="3"><p class="usp-lv" style="--c:var(--c-live)">Levels +2 and +3 · 5.60 and 9.00 m</p><h3>Home is above the books</h3><p>20 student rooms on the arcade arches; on level +2 each with an alcove and its own roof window.</p></div>
+      <div class="usp-step" data-step="4"><p class="usp-lv" style="--c:var(--c-comm)">Level +4 · 12.30 m</p><h3>Dinner under the ridge</h3><p>One 132 m² kitchen for all residents and a terrace in the roof. Heat pumps and solar panels on the café roof.</p></div>
+      <div class="usp-step" data-step="5"><p class="usp-lv" style="--c:var(--c-circ)">Every level</p><h3>Zero ramps, one lift</h3><p>Every new floor meets the church at the same height. One lift serves all five levels.</p></div>
     </div>
   </div>
 </section>
@@ -565,7 +563,6 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
     <div class="sec-head">
       <p class="eyebrow">Concept · section through the nave</p>
       <h2>Five levels, from public to private</h2>
-      <p class="lead">The higher you go, the more private the building becomes. The ground floor belongs to everyone, the study rooms to the city’s students, the bedrooms to the residents, and the kitchen under the ridge is the shared living room.</p>
     </div>
     <div class="layers-grid">
       <figure class="drawing" style="margin:0">
@@ -575,9 +572,9 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
       <ul class="layer-list" id="layerList"></ul>
     </div>
     <div class="principles">
-      <div><h3>The church stays one space</h3><p>Nothing is built into the nave at ground level. The tiled floor stays visible, the organ gallery is kept, and the last bay stays open up to the roof, so the organ and the east wall remain visible from the reading hall.</p></div>
-      <div><h3>Everything new stands at the west end</h3><p>Café, bathrooms, lift, stair and bicycle store sit in two new buildings and a glazed wing next to the choir. From Voskenslaan the church looks almost as it does today; only dormers and the small roof terrace are new.</p></div>
-      <div><h3>Levels without ramps</h3><p>The floors of the new building sit at 2.90, 5.60, 9.00 and 12.30 m, exactly level with the church floors, so the three bridges through the west gable are flat. The lift in the glazed wing stops on all five levels; only the study rooms on level +1 are reached by stair.</p></div>
+      <div><h3>The church stays one space</h3><p>Nothing is built into the nave at ground level; the tiled floor, the organ gallery and the open last bay stay.</p></div>
+      <div><h3>Everything new stands at the west end</h3><p>Café, bathrooms, lift, stair and bicycles are in the new buildings; from Voskenslaan the church looks almost unchanged.</p></div>
+      <div><h3>Levels without ramps</h3><p>New floors at 2.90, 5.60, 9.00 and 12.30 m are level with the church, so every bridge is flat.</p></div>
     </div>
   </div>
 </section>
@@ -586,16 +583,17 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
 <section id="floors" class="band">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Floor plans · sheets A-101 to A-105 · 1:150</p>
+      <p class="eyebrow">Floor plans · sheets A-101 to A-107</p>
       <h2>Every floor, every room</h2>
-      <p class="lead">The five drawing sheets of S7, one per level, with room numbers, areas and the room schedule. Click a sheet to zoom in.</p>
+      <p class="lead">Five levels and two more layouts of the hall. Click a sheet to zoom in.</p>
     </div>
     <div class="plan-head">
       <div class="seg" role="tablist" aria-label="Floor" id="levelTabs"></div>
+      <div class="seg" role="group" aria-label="Drawing style" id="sheetStyle"><button type="button" data-style="simple" aria-pressed="true">Simple</button><button type="button" data-style="detail" aria-pressed="false">Detailed</button></div>
     </div>
     <figure class="sheet" id="sheetBox">
-      <div class="sheet-scroll" id="sheetScroll"><img id="sheetImg" src="plans/A-101.png" width="3638" height="2573" alt="Drawing sheet A-101, ground floor plan of S7 at 1:150"></div>
-      <figcaption><span id="sheetCap">Sheet A-101 · Ground floor · 1:150 on A3</span><span class="sheet-acts"><button class="btn small" type="button" id="sheetZoom">Zoom in</button><a class="btn small" href="plans/S7-floor-plans.pdf" target="_blank" rel="noopener">Open all 5 sheets (PDF) ↗</a></span></figcaption>
+      <div class="sheet-scroll" id="sheetScroll"><img id="sheetImg" src="plans/simple/A-101.png" width="3638" height="2573" alt="Floor plan of the ground floor"></div>
+      <figcaption><span id="sheetCap">Ground floor</span><span class="sheet-acts"><button class="btn small" type="button" id="sheetZoom">Zoom in</button><a class="btn small" href="plans/S7-floor-plans-simple.pdf" target="_blank" rel="noopener" data-pdf="simple">PDF, simple ↗</a><a class="btn small" href="plans/S7-floor-plans.pdf" target="_blank" rel="noopener" data-pdf="detail">PDF, detailed ↗</a></span></figcaption>
     </figure>
   </div>
 </section>
@@ -604,9 +602,9 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
 <section id="rooms">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Room types · 12 models to scale</p>
+      <p class="eyebrow">Room types · 13 models to scale</p>
       <h2>Every different room, built on its own</h2>
-      <p class="lead">One room at a time, cut open like a dollhouse. Sizes and furniture come from the 3D model; the person standing in each room is 1.75 m tall, for scale.</p>
+      <p class="lead">Cut open like a dollhouse, including the three uses of the hall. The figure is 1.75 m tall.</p>
     </div>
     <div class="rt-grid">
       <ul class="rt-list" id="rtList" aria-label="Room types"></ul>
@@ -621,7 +619,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
             <div class="rt-fs-ctl"><button type="button" id="rtFsPrev" aria-label="Previous room">◀</button><button type="button" id="rtFsPlay" aria-label="Pause">❚❚</button><button type="button" id="rtFsNext" aria-label="Next room">▶</button><button type="button" id="rtFsExit">✕ Close</button></div>
           </div>
         </div>
-        <p class="small muted" style="margin-top:8px">Drag to turn the room, scroll or pinch to zoom, right-drag to pan.</p>
+        <p class="small muted" style="margin-top:8px">Drag to turn, scroll to zoom.</p>
       </div>
       <article class="rt-card" id="rtCard" aria-live="polite"></article>
     </div>
@@ -634,7 +632,6 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
     <div class="sec-head">
       <p class="eyebrow">For investors · investment, income, building</p>
       <h2>A sound investment in a landmark</h2>
-      <p class="lead">About €3 million turns an empty church into 20 student rooms, a café and a public library, with a gross yield of over 5%.</p>
     </div>
 
     <div class="card nums" id="numbers">
@@ -690,13 +687,6 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
       </div>
     </div>
 
-    <h3 style="margin:clamp(36px,5vw,56px) 0 16px">Who runs what</h3>
-    <div class="ops">
-      <div class="card"><h3><span class="sw" style="--c:var(--c-pub)"></span>Library</h3><dl><dt>Space</dt><dd>Reading hall, stacks, 2 ground-floor study rooms, reading balcony, lockers</dd><dt>Operator</dt><dd>public or a foundation, for example the city library or a university</dd><dt>Contract</dt><dd>long-term lease, open in the daytime and evening</dd></dl></div>
-      <div class="card"><h3><span class="sw" style="--c:var(--c-cafe)"></span>Café</h3><dl><dt>Space</dt><dd>Take-away café 58 m² with storage, café in the choir about 45 m², storage hall on level +1</dd><dt>Operator</dt><dd>a small commercial tenant</dd><dt>Contract</dt><dd>commercial lease, opening hours matched to the library</dd></dl></div>
-      <div class="card"><h3><span class="sw" style="--c:var(--c-live)"></span>Student housing</h3><dl><dt>Space</dt><dd>20 rooms, 14 study rooms on level +1, kitchen, terraces, bathrooms</dd><dt>Operator</dt><dd>a university, a foundation or a private operator</dd><dt>Contract</dt><dd>student leases, on-site management</dd></dl></div>
-    </div>
-
   </div>
 </section>
 
@@ -706,19 +696,18 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
     <div class="sec-head">
       <p class="eyebrow">Who is part of the project</p>
       <h2>The people and partners behind it</h2>
-      <p class="lead">The Study Chapel is a student proposal. It builds on a feasibility study for the church and needs three operators and the city to become real.</p>
     </div>
     <div class="team-grid">
-      <article class="card"><p class="eyebrow">Design team</p><h3>BIP 2026/27 · Affordable Housing</h3><p class="muted">Adaptive reuse of the Redemptorist Church, scenario S7: the concept, the 3D model, the drawing sheets A-101 to A-105 and this site.</p></article>
-      <article class="card"><p class="eyebrow">Feasibility study</p><h3>Miss Miyagi, 2026</h3><p class="muted">The study of the church that this proposal builds on: survey drawings, sections and the reuse framework.</p></article>
-      <article class="card"><p class="eyebrow">The building</p><h3>Redemptorist Church</h3><p class="muted">Voskenslaan 56–58, Ghent. Neo-Romanesque, by Carlos Malfait, 1927 to 1930. Empty since 2016.</p></article>
+      <article class="card"><p class="eyebrow">Design team</p><h3>BIP 2026/27 · Affordable Housing</h3><p class="muted">Concept, 3D model, drawing sheets and this site.</p></article>
+      <article class="card"><p class="eyebrow">Feasibility study</p><h3>Miss Miyagi, 2026</h3><p class="muted">The feasibility study this proposal builds on.</p></article>
+      <article class="card"><p class="eyebrow">The building</p><h3>Redemptorist Church</h3><p class="muted">Voskenslaan 56–58, Ghent. 1927 to 1930, empty since 2016.</p></article>
     </div>
     <h3 style="margin:clamp(32px,4vw,48px) 0 14px">Partners we are looking for</h3>
     <div class="partner-grid">
-      <div><span class="sw" style="--c:var(--c-pub)"></span><b>Library operator</b><p>The city library, a university or a foundation, for the reading hall, stacks and study rooms.</p></div>
-      <div><span class="sw" style="--c:var(--c-cafe)"></span><b>Café tenant</b><p>A small operator for the take-away café and the counter in the choir.</p></div>
-      <div><span class="sw" style="--c:var(--c-live)"></span><b>Housing operator</b><p>A university, a foundation or a private operator for the 20 student rooms.</p></div>
-      <div><span class="sw" style="--c:var(--c-circ)"></span><b>City and heritage</b><p>The City of Ghent and the Flemish heritage authority, for zoning, permits and possible grants.</p></div>
+      <div><span class="sw" style="--c:var(--c-pub)"></span><b>Library operator</b><p>For the reading hall and study rooms.</p></div>
+      <div><span class="sw" style="--c:var(--c-cafe)"></span><b>Café tenant</b><p>For both cafés.</p></div>
+      <div><span class="sw" style="--c:var(--c-live)"></span><b>Housing operator</b><p>For the 20 student rooms.</p></div>
+      <div><span class="sw" style="--c:var(--c-circ)"></span><b>City and heritage</b><p>Permits, heritage and grants.</p></div>
     </div>
   </div>
 </section>

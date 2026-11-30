@@ -2,7 +2,7 @@
    Scrolling through the steps lifts the levels apart and lights up one layer at a time. Built from window.S7_ROOMS. */
 (function () {
   'use strict';
-  var T = window.THREE, ROOMS = window.S7_ROOMS || [], TR = window.S7_TRACE || { classes: [] };
+  var T = window.THREE, ROOMS = (window.S7_ROOMS || []).filter(function (r) { return !/^Technical roof/.test(r.name); }), TR = window.S7_TRACE || { classes: [] };
   var canvas = document.getElementById('uspCanvas'), stage = canvas && canvas.parentNode;
   if (!T || !canvas) return;
   var renderer;

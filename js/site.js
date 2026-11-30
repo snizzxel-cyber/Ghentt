@@ -4,7 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var NS = 'http://www.w3.org/2000/svg';
-  var ROOMS = window.S7_ROOMS || [], TRACE = window.S7_TRACE || { classes: [], columns: [] };
+  var ROOMS = (window.S7_ROOMS || []).filter(function (r) { return !/^Technical roof/.test(r.name); }), TRACE = window.S7_TRACE || { classes: [], columns: [] };
   var nf = new Intl.NumberFormat('en-GB'), nf1 = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), nf2 = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function eur(v) { return '€' + nf.format(Math.round(v)); }
   function m(v, d) { return (d === 2 ? nf2 : nf1).format(v); }
@@ -43,7 +43,7 @@
       'Community kitchen and dining hall': 'Community kitchen',
       'Roof terrace, about 14 m²': 'Roof terrace by the kitchen',
       'Café storage, whole level +1 (transponder access)': 'Café storage (staff only)',
-      'Roof terrace on the café building, about 67 m²': 'Roof terrace, café building'
+      'Technical roof: heat pumps and solar panels': 'Technical roof'
     }[n] || n;
   }
   function shortLbl(r) {
@@ -89,7 +89,7 @@
     { key: 'Level +1', tab: '+1', y: 2.9, name: 'Level +1', head: 'Study', text: '14 study rooms on the aisle galleries; the café storage hall in the new building.' },
     { key: 'Level +2', tab: '+2', y: 5.6, name: 'Level +2', head: 'Living', text: '10 rooms on a central corridor, each with an alcove under the aisle roof; the reading balcony on the organ gallery; bathrooms in the café building.' },
     { key: 'Level +3', tab: '+3', y: 9.0, name: 'Level +3', head: 'Living', text: '10 rooms on a central corridor; the last bay stays open; bathrooms in the café building.' },
-    { key: 'Level +4', tab: '+4', y: 12.3, name: 'Level +4', head: 'Shared', text: 'The community kitchen under the ridge and two roof terraces.' }
+    { key: 'Level +4', tab: '+4', y: 12.3, name: 'Level +4', head: 'Shared', text: 'The community kitchen under the ridge and a roof terrace; the technical roof on the café building.' }
   ];
   function lvOf(key) { for (var i = 0; i < LVS.length; i++) if (LVS[i].key === key) return LVS[i]; return LVS[0]; }
 
@@ -146,7 +146,7 @@
     });
   });
   $$('#segCam button').forEach(function (b) { b.addEventListener('click', function () { press($('#segCam'), b); send({ cmd: 'cam', v: b.dataset.cam }); }); });
-  $$('[data-tour]').forEach(function (b) { b.addEventListener('click', function () { toModel({ cmd: 'tour', v: b.dataset.tour || 's7walk' }); }); });
+  $$('#segHall button').forEach(function (b) { b.addEventListener('click', function () { press($('#segHall'), b); send({ cmd: 'hall', v: b.dataset.hall }); }); });
   // on and off switches for the slow rotation and the labels in the model
   [['#btnRotate', 'rotate', 'Rotate'], ['#btnLabels', 'labels', 'Labels']].forEach(function (q) {
     var b = $(q[0]); if (!b) return;
@@ -179,7 +179,7 @@
   var SLOPE = (18.2 - 12.5) / 5.2;
   function ry(z) { return 18.2 - Math.abs(z) * SLOPE; }
   var LAYERS = [
-    { id: 4, lv: '+4', h: '12.30 m', cat: 'comm', t: 'Shared', p: 'Community kitchen of about 130 m² under the ridge, a 14 m² roof terrace in the south slope and 67 m² on the café building.', key: 'Level +4' },
+    { id: 4, lv: '+4', h: '12.30 m', cat: 'comm', t: 'Shared', p: 'Community kitchen of about 130 m² under the ridge and a 14 m² roof terrace; heat pumps and solar panels on the café roof.', key: 'Level +4' },
     { id: 3, lv: '+3', h: '9.00 m', cat: 'live', t: 'Living', p: '10 rooms on a central corridor, dormers in the roof. The last bay stays open, with a view of the organ.', key: 'Level +3' },
     { id: 2, lv: '+2', h: '5.60 m', cat: 'live', t: 'Living', p: '10 rooms on a central corridor, on top of the arcade arches. Each reaches through the nave wall into an alcove under the aisle roof, with a roof window.', key: 'Level +2' },
     { id: 1, lv: '+1', h: '2.90 m', cat: 'learn', t: 'Study', p: '14 study rooms on the side-aisle galleries, each aisle reached by its own stair at the west end.', key: 'Level +1' },
@@ -346,12 +346,18 @@
     $('#levelSum').textContent = LVS[li].name + ' · floor at ' + lvH(LVS[li].y) + ' m · ' + rooms.length + ' rooms and areas · ' + nf.format(Math.round(sum)) + ' m² net';
     if (!selRoom || selRoom.lv !== curLevel) panelLevel();
   }
-  var SHEETS = { 'Ground floor': ['A-101', 'Ground floor'], 'Level +1': ['A-102', 'Level +1'], 'Level +2': ['A-103', 'Level +2'], 'Level +3': ['A-104', 'Level +3'], 'Level +4': ['A-105', 'Level +4'] };
+  // seven sheets: five levels and the hall in its event and reception layouts; each in a simple and a detailed version
+  var SHEETS = { 'Ground floor': ['A-101', 'Ground floor', 'Ground'], 'Level +1': ['A-102', 'Level +1', '+1'], 'Level +2': ['A-103', 'Level +2', '+2'], 'Level +3': ['A-104', 'Level +3', '+3'], 'Level +4': ['A-105', 'Level +4', '+4'],
+    'Hall events': ['A-106', 'Ground floor, event layout', 'Events'], 'Hall reception': ['A-107', 'Ground floor, reception layout', 'Reception'] };
+  var sheetStyle = 'simple', sheetKey = 'Ground floor';
   function setSheet(key) {
     var sh = SHEETS[key], img = $('#sheetImg'); if (!sh || !img) return;
-    img.src = 'plans/' + sh[0] + '.png'; img.alt = 'Drawing sheet ' + sh[0] + ', ' + sh[1].toLowerCase() + ' plan of S7 at 1:150';
-    $('#sheetCap').textContent = 'Sheet ' + sh[0] + ' · ' + sh[1] + ' · 1:150 on A3';
+    sheetKey = key;
+    var path = 'plans/' + (sheetStyle === 'simple' ? 'simple/' : '') + sh[0] + '.png';
+    img.src = (window.__S7FILES && window.__S7FILES[path]) || path; img.alt = 'Floor plan, ' + sh[1].toLowerCase() + (sheetStyle === 'simple' ? '' : ', drawing sheet ' + sh[0]);
+    $('#sheetCap').textContent = sheetStyle === 'simple' ? sh[1] + ' · about 1:130 on A3' : 'Sheet ' + sh[0] + ' · ' + sh[1] + ' · 1:175 on A3';
   }
+  $$('#sheetStyle button').forEach(function (b) { b.addEventListener('click', function () { press($('#sheetStyle'), b); sheetStyle = b.dataset.style; setSheet(sheetKey); }); });
   (function () {
     var box = $('#sheetBox'), grid = $('#planGrid'), zb = $('#sheetZoom');
     $$('#planMode button').forEach(function (b) {
@@ -379,7 +385,7 @@
   var TYPEKEY = { student: 'student', studysm: 'studysm', commkitchen: 'commkitchen', library2: 'library', takeaway: 'takeaway', wc3: 'bath', wc3w: 'bath', lobby: 'lobby', locker: 'locker', bikes: 'bikes' };
   function rtKeyOf(r) {
     if (/^Café inside/.test(r.name)) return 'cafeIn';
-    if (/^Roof terrace, about 14/.test(r.name)) return 'terraceS'; if (/^Roof terrace on the café/.test(r.name)) return 'terraceL';
+    if (/^Roof terrace, about 14/.test(r.name)) return 'terraceS';
     return TYPEKEY[r.type] || null;
   }
   function selectRoom(r) {
@@ -401,9 +407,9 @@
   }
   function initPlans() {
     var tabs = $('#levelTabs');
-    LVS.forEach(function (L) {
-      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.lv = L.key; b.textContent = L.tab; b.title = L.name;
-      b.addEventListener('click', function () { setLevel(L.key); }); tabs.appendChild(b);
+    Object.keys(SHEETS).forEach(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.lv = k; b.textContent = SHEETS[k][2]; b.title = SHEETS[k][1];
+      b.addEventListener('click', function () { setLevel(k); }); tabs.appendChild(b);
     });
     setLevel('Ground floor');
   }
@@ -422,12 +428,15 @@
     { key: 'terraceS', cat: 'comm', name: 'Roof terrace by the kitchen', count: '1×', lv: 'Level +4', dims: ['8.0 × 1.7', 'm'], area: ['≈ 14', 'm²'], h: ['open air', ''], model: 'Roof terrace, about 14 m²',
       p: 'A narrow terrace cut into the south slope of the red tile roof, with dark red window frames, a blue steel edge and glass at the sides.',
       f: ['Glass wall to the kitchen with a door in the middle', 'Glazed sides that follow the roof line', '1.10 m glass guard on the church wall', 'Two bistro tables with yellow cloths, planters'], who: 'For coffee after breakfast and a view over Ghent.' },
-    { key: 'terraceL', cat: 'comm', name: 'Roof terrace, café building', count: '1×', lv: 'Level +4', dims: ['9.8 × 6.85', 'm'], area: ['≈ 67', 'm²'], h: ['open air', ''], model: 'Roof terrace on the café building, about 67 m²',
-      p: 'The roof of the new building is the large terrace of the house. It is level with the kitchen and reached through the glazed wing by lift and stair.',
-      f: ['Timber deck, glass guard with steel handrail on three sides', 'Planters along the north edge', 'Four bistro tables, two parasols', 'Long table with benches, two loungers'], who: 'For summer evenings, shared dinners and residents’ parties.' },
-    { key: 'library', cat: 'pub', name: 'Reading hall', count: '1×', lv: 'Ground floor', dims: ['26.0 × 8.0', 'm'], area: ['208', 'm²'], h: ['5.4', 'm (last bay 12 m)'], model: 'Library reading hall',
-      p: 'The heart of the project: the nave as an open public reading hall between the octagonal piers, on the original tiled floor. The model shows the whole ground floor of the church around it, without the new building, so you can see where everything sits.',
+    { key: 'library', cat: 'pub', name: 'Hall: library', count: '1×', lv: 'Ground floor', dims: ['26.0 × 8.0', 'm'], area: ['208', 'm²'], h: ['5.4', 'm (last bay 12 m)'], model: 'Library reading hall',
+      p: 'The nave as an open public reading hall on the original tiled floor. Tables and shelves are on castors, so the hall can change its use.',
       f: ['Four long tables with six seats and reading lamps each', 'Shelf rings around the ten piers', 'Two rows of free-standing shelf units', 'Book stacks in both side aisles'], who: 'For everyone: students, pupils from the neighbourhood, residents and visitors.' },
+    { key: 'hallEvents', cat: 'pub', name: 'Hall: events', count: 'holidays', lv: 'Ground floor', dims: ['26.0 × 8.0', 'm'], area: ['208', 'm²'], h: ['5.4', 'm'], model: 'Library reading hall',
+      p: 'In the holidays the library becomes a hall for lectures, concerts and film nights. The shelf units roll to the west end.',
+      f: ['Stage 4.0 × 6.4 m with lectern and screen', 'About 200 chairs in rows', 'Shelf units parked at the west end'], who: '' },
+    { key: 'hallReception', cat: 'pub', name: 'Hall: reception', count: 'on demand', lv: 'Ground floor', dims: ['26.0 × 8.0', 'm'], area: ['208', 'm²'], h: ['5.4', 'm'], model: 'Library reading hall',
+      p: 'For receptions, openings and exhibitions in the nave.',
+      f: ['Eight high tables', 'Buffet along the north side, bar in the east', 'Ten exhibition boards along the arcades'], who: '' },
     { key: 'cafeIn', cat: 'cafe', name: 'Café in the choir', count: '1×', lv: 'Ground floor', dims: ['7.2 × 6.6', 'm'], area: ['47.5', 'm²'], h: ['4.6', 'm'], model: 'Café inside: second order point and seating',
       p: 'The former choir platform holds a second café counter. A glass wall with a glass door keeps noise and cups out of the reading hall.',
       f: ['Counter with four bar stools, pass-through window in the choir wall', 'Two bistro tables, two sofas, coffee table', 'Glass wall with glass door to the reading hall', 'Floor drawn without a step (today a 0.6 m platform)'], who: 'For study breaks and for guests who only come for a coffee.' },
@@ -455,9 +464,7 @@
     var c = $('#rtCard');
     c.innerHTML = '<p class="eyebrow">' + t.lv + ' · ' + t.count + '</p><h3>' + t.name + '</h3>' +
       '<div class="dims"><div><b>' + t.dims[0] + '</b><span>' + t.dims[1] + '</span></div><div><b>' + t.area[0] + '</b><span>' + t.area[1] + '</span></div><div><b>' + t.h[0] + '</b><span>' + (t.h[1] || 'height') + '</span></div></div>' +
-      '<p>' + t.p + '</p><ul>' + t.f.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="who">' + t.who + '</p>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn small primary" type="button" id="rtWalk">Walk into it in the full model</button></div>';
-    $('#rtWalk').addEventListener('click', function () { toModel({ cmd: 'room', name: t.model }); });
+      '<p>' + t.p + '</p><ul>' + t.f.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     $('#rtTag').textContent = t.name + ' · ' + t.dims[0] + ' ' + t.dims[1];
     if (rtMounted) window.S7Rooms.show(key);
   }
@@ -489,7 +496,7 @@
     var LOC = {
       student: function (r) { return r.type === 'student'; }, studysm: function (r) { return r.type === 'studysm'; },
       commkitchen: function (r) { return r.type === 'commkitchen'; }, terraceS: function (r) { return /about 14/.test(r.name); },
-      terraceL: function (r) { return /café building/.test(r.name); }, library: function (r) { return r.type === 'library2' || r.type === 'stacks'; },
+      library: function (r) { return r.type === 'library2' || r.type === 'stacks'; }, hallEvents: function (r) { return r.type === 'library2'; }, hallReception: function (r) { return r.type === 'library2'; },
       cafeIn: function (r) { return /^Café inside/.test(r.name); }, takeaway: function (r) { return r.type === 'takeaway'; },
       bath: function (r) { return /^wc3/.test(r.type); }, lobby: function (r) { return r.type === 'lobby'; },
       locker: function (r) { return r.type === 'locker'; }, bikes: function (r) { return r.type === 'bikes'; }

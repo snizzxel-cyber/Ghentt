@@ -377,7 +377,10 @@
     function wallZ(f, isDoor) { if (!isDoor) { seg('z', z0, z1, f); return; } var dc = (z0 + z1) / 2; seg('z', z0, dc - 0.45, f); seg('z', dc + 0.45, z1, f); }
     wallX(z0, door === 'zmin'); wallX(z1, door === 'zmax'); wallZ(x0, door === 'xmin'); wallZ(x1, door === 'xmax');
   }
-  B.library = function (g) {
+  B.library = function (g) { return hall(g, 'library'); };
+  B.hallEvents = function (g) { return hall(g, 'events'); };
+  B.hallReception = function (g) { return hall(g, 'reception'); };
+  function hall(g, mode) {
     var CX = 10.75, w = sub(g, -CX, 0, 0), R = (window.S7_ROOMS || []).filter(function (r) { return r.lv === 'Ground floor' && r.x0 > -7.95; });
     var TR = window.S7_TRACE || { classes: [], columns: [] };
     // floors: the tiled floor of nave and aisles, the levelled choir in wood
@@ -401,7 +404,44 @@
     var FL = { pub: 0xcfe7e6, learn: 0xf3d5ca, serv: 0xd9e8cf, circ: 0xdfe3e6, cafe: 0xecdcb4 };
     R.forEach(function (r) {
       var cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, W = r.x1 - r.x0, D = r.z1 - r.z0, i, k;
-      if (r.type === 'library2') {
+      if (r.type === 'library2' && mode !== 'library') {
+        // shelf units on castors, parked in two rows at the west end of the hall
+        for (i = 0; i < 4; i++) { shelfUnit(w, 1.9, 1.9, 0.6, 0.9, -3.1 + i * 2.05, true); shelfUnit(w, 1.9, 1.9, 0.6, 1.7, -3.1 + i * 2.05, true); }
+        if (mode === 'events') {
+          // low stage and screen in the east bay, lectern, about 200 chairs in rows facing east
+          box(w, 4.0, 0.4, 6.4, 24.6, 0, 0, 0x6a5642); box(w, 0.6, 1.1, 0.5, 23.2, 0.4, -2.2, 0x3a424a);
+          box(w, 0.08, 2.4, 4.6, 26.35, 1.3, 0, 0xf4f4f1); box(w, 0.1, 0.08, 4.8, 26.35, 3.7, 0, 0x3a424a);
+          var seat = mat(0x6f7d89), n = 0;
+          for (var xr = 6.0; xr <= 20.3; xr += 0.95) for (var sd = -1; sd <= 1; sd += 2) for (var zc = 0.75; zc <= 3.8; zc += 0.5) {
+            var z = sd * zc, s1 = new T.Mesh(new T.BoxGeometry(0.44, 0.05, 0.44), seat), s2 = new T.Mesh(new T.BoxGeometry(0.05, 0.42, 0.44), seat);
+            s1.position.set(xr, 0.455, z); s2.position.set(xr - 0.2, 0.69, z); s1.castShadow = s2.castShadow = true; w.add(s1); w.add(s2); n++;
+            [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]].forEach(function (o) { if (o[0] < 0) return; var l = new T.Mesh(new T.BoxGeometry(0.03, 0.43, 0.03), mat(K.steel)); l.position.set(xr + o[0], 0.215, z + o[1]); w.add(l); });
+          }
+          // audience and a speaker, for scale
+          [[6.95, 1.25], [8.85, -2.25], [10.75, 0.75], [12.65, -1.25], [14.55, 2.75], [16.45, -0.75], [18.35, 1.75], [8.85, 3.25], [13.6, -3.25]].forEach(function (q, k) { sitter(w, q[0], q[1], Math.PI / 2, [K.coral, K.plum, K.mustard, K.teal][k % 4]); });
+          person(w, 23.6, 0.8, -Math.PI / 2, K.coral);
+          tag(w, 'Events · about 200 seats', 13.0, 4.4, 0, 0.8);
+          tag(w, 'Stage and screen', 24.6, 3.2, 0);
+          tag(w, 'Shelf units parked', 1.3, 3.0, 0, 0.42);
+        } else {
+          // reception: high round tables, a buffet along the north side, a bar counter in the east, exhibition boards along the arcades
+          [[5, -1.6], [5, 1.6], [8.5, 0], [12, -1.6], [12, 1.6], [15.5, 0], [19, -1.6], [19, 1.6]].forEach(function (q) {
+            cyl(w, 0.35, 0.04, q[0], 1.08, q[1], 0xf4f4f1, 24); cyl(w, 0.04, 1.08, q[0], 0, q[1], 0x707a84, 8); cyl(w, 0.25, 0.02, q[0], 0, q[1], 0x707a84, 16);
+          });
+          box(w, 7.5, 0.85, 0.75, 11, 0, -3.4, 0xe9e4dc); box(w, 7.5, 0.05, 0.8, 11, 0.85, -3.4, 0xf4f4f1);
+          [8.2, 9.6, 11.0, 12.4, 13.8].forEach(function (x, k) { box(w, 0.9, 0.08, 0.4, x, 0.9, -3.4, [K.mustard, K.coral, K.teal, K.plum, K.mustard][k]); });
+          box(w, 1.0, 1.1, 3.6, 23.5, 0, 0, 0x3a424a); box(w, 1.2, 0.05, 3.8, 23.5, 1.1, 0, 0xc9a272);
+          var PC = [0x2b6f77, 0xd0684a, 0xb8860b, 0x7a5c9e, 0x3f8fd0];
+          [3.6, 8.2, 12.8, 17.4, 22.0].forEach(function (x, k) { [-3.85, 3.85].forEach(function (z, j) {
+            box(w, 1.8, 1.8, 0.05, x, 0.3, z, 0xf4f4f1); box(w, 1.3, 1.1, 0.02, x, 0.6, z - Math.sign(z) * 0.035, PC[(k + j * 2) % 5]);
+            box(w, 0.04, 0.3, 0.04, x - 0.8, 0, z, 0x707a84); box(w, 0.04, 0.3, 0.04, x + 0.8, 0, z, 0x707a84);
+          }); });
+          [[5.4, -1.0, 2.4], [4.5, 2.1, 0.6], [8.9, 0.6, 3.1], [11.5, -2.2, 1.0], [12.5, 2.2, 4.0], [15.9, -0.6, 2.0], [19.5, -1.0, 3.6], [22.6, 0.9, 1.6], [10.4, -2.6, 0]].forEach(function (q, k) { person(w, q[0], q[1], q[2], [K.coral, K.plum, K.mustard, K.teal][k % 4]); });
+          tag(w, 'Reception and exhibition', 13.0, 4.4, 0, 0.8);
+          tag(w, 'Buffet', 11.0, 2.6, -3.4); tag(w, 'Bar', 23.5, 2.6, 0);
+          tag(w, 'Shelf units parked', 1.3, 3.0, 0, 0.42);
+        }
+      } else if (r.type === 'library2') {
         // the reading hall: long tables with lamps, two rows of shelf units, shelf rings around the piers
         var w2 = W - 0.4, pitch = w2 / 4;
         for (i = 0; i < 4; i++) {
@@ -447,10 +487,10 @@
       }
     });
     // people for scale
-    sitter(w, 4.2, 1.0, Math.PI, K.coral); sitter(w, 11.0, -1.0, 0, K.plum); sitter(w, 17.5, 1.0, Math.PI, K.mustard); person(w, 15.2, 3.3, 2.0, K.teal); person(w, -3.7, -2.0, Math.PI, K.coral); person(w, 23.0, 6.5, 1.0, K.plum);
+    if (mode === 'library') { sitter(w, 4.2, 1.0, Math.PI, K.coral); sitter(w, 11.0, -1.0, 0, K.plum); sitter(w, 17.5, 1.0, Math.PI, K.mustard); person(w, 15.2, 3.3, 2.0, K.teal); } person(w, -3.7, -2.0, Math.PI, K.coral); person(w, 23.0, 6.5, 1.0, K.plum);
     tag(w, 'N ↑', 31.0, 0.6, -9.0, 0.5);
     return { W: 37.2, D: 24, H: 3, view: [0.42, 0.95, 1.0], fit: 0.43, target: [0, 0, 0.5] };
-  };
+  }
 
   // café inside on the choir platform, 6.6 × 7.2 m
   B.cafeIn = function (g) {

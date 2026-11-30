@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redemptorist Church 3D Model, five scenarios, walkable, with S5 tour</title>
+<title>Redemptorist Church, Ghent: Scenario S7, 3D model</title>
 <style>
 /* Layout idea: control rail on the left, full-height 3D viewport on the right; the rail becomes a top strip on phones. */
 :root{
@@ -177,7 +177,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
 <body>
 <div class="app">
 <aside class="rail">
-  <div><h1>Redemptorist Church, Ghent</h1><p class="sub">Five reuse scenarios in 3D, four from the study and our own S5. Walk into every furnished room. Pick a scenario, explode it, click any part.</p></div>
+  <div><h1>Redemptorist Church, Ghent</h1><p class="sub">Scenario S7: public library and café on the ground floor, study rooms on level +1, 20 student rooms on levels +2 and +3, a community kitchen on level +4. Drag to turn the model, pick a direction, switch between X-ray and solid, explode the levels and switch single levels on and off. Click a part to read about it.</p></div>
   <section><h2>Presentation</h2><button class="tourbtn" id="tourStart7" style="background:#c0281d">▶ Present S7: flight around, explosion, rooms</button><p class="note" style="margin:6px 0 0">Cinematic tour of the current proposal (S7) with sun, shadows and sky: walk-around, west entrance, roof terrace, exploded floors, section, then the main rooms.</p><p style="margin:8px 0 0"></p><button class="tourbtn" id="tourStart">▶ Play the S5 tour</button><p class="note" style="margin:6px 0 0">An automatic camera tour through the Layered Church: outside, exploded, then inside the rooms. Press T to start.</p><p style="margin:8px 0 0"></p><button class="tourbtn" id="tourStart3" style="background:var(--teal)">▶ Play the room tour (all 28 room types)</button><p class="note" style="margin:6px 0 0">One continuous flight that visits every kind of room across all five scenarios.</p><p style="margin:8px 0 0"></p><button class="tourbtn" id="tourStart5" style="background:#8e6bbf">▶ A day in the life (S5)</button><p class="note" style="margin:6px 0 0">Eight stops from 07:30 to 23:00: a student wakes up, studies, eats in the nave, goes to an evening talk and comes home.</p></section>
   <section><h2>Scenario</h2><div class="tabs" id="tabs"></div>
     <label class="note" style="display:block;margin:8px 0 0"><input type="checkbox" id="morphOn" checked> Parts fly out and in when the scenario changes</label>
@@ -192,6 +192,11 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
     <button class="chip" data-mode="exterior" aria-pressed="false">Exterior</button>
     <button class="chip" data-mode="xray" aria-pressed="true">X-ray</button>
     <button class="chip" data-mode="section" aria-pressed="false">Section cut</button></div></section>
+  <section><h2>Hall use (ground floor)</h2><div class="chips" id="hallModes">
+    <button class="chip" data-hall="library" aria-pressed="true" data-note="Library: long reading tables and shelving around the piers.">Library</button>
+    <button class="chip" data-hall="events" aria-pressed="false" data-note="Events in the holidays: a stage and screen in the east, about 200 chairs in rows; shelf units on castors parked at the west end.">Events</button>
+    <button class="chip" data-hall="reception" aria-pressed="false" data-note="Reception or exhibition: high tables, a buffet, a bar counter and exhibition boards along the arcades.">Reception</button></div>
+    <p class="note" id="hallNote" style="margin:8px 0 0">Library: long reading tables and shelving around the piers.</p></section>
   <section><h2>Camera</h2><div class="chips" id="cams">
     <button class="chip" data-cam="sw">South-west</button><button class="chip" data-cam="ne">North-east</button>
     <button class="chip" data-cam="west">West front</button><button class="chip" data-cam="top">Top</button></div></section>
@@ -202,10 +207,10 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
   <section><h2>Existing church</h2><div class="layers" id="partsEx"></div></section>
   <section><h2 id="scTitle">Parts</h2><div class="layers" id="partsSc"></div></section>
   <section><h2>Other</h2><div class="layers">
-    <label><input type="checkbox" id="ctx" checked> Surroundings</label>
+    <label><input type="checkbox" id="ctx"> Surroundings</label>
     <label><input type="checkbox" id="labelsOn" checked> Labels</label>
     <label><input type="checkbox" id="dataOn" checked> Data (sizes) and descriptions</label>
-    <label><input type="checkbox" id="peopleOn" checked> People</label></div></section>
+    <label><input type="checkbox" id="peopleOn"> People</label></div></section>
   <p class="note"><b>How this was built.</b> The ground plan and sections of the Miss Miyagi study (2026) were traced into this model; scenario insertions follow the study plans and sections. No CAD data was available, so positions and floor heights of new volumes are our reading of the drawings, not surveyed values.</p>
 </aside>
 <main id="viewport"><div id="labels"></div><div id="cmpLayer" hidden><div id="cmpDiv"></div><div id="cmpBar"><select id="cmpSelA"></select><button id="cmpSwap" title="Swap sides">⇄</button><select id="cmpSelB"></select><button id="cmpExit">Exit compare</button></div><div class="cmpTag" id="cmpTagA"></div><div class="cmpTag" id="cmpTagB"></div><div class="cmpInfo" id="cmpInfoA"></div><div class="cmpInfo" id="cmpInfoB"></div></div><button class="tourbtn" id="tourStart2">▶ S5 tour</button><button class="tourbtn" id="tourStart4">▶ Room tour</button><button class="tourbtn" id="tourStart6">▶ A day in S5</button><button class="tourbtn" id="dataBtn">Hide data</button><div id="tourFade"></div><div id="tour" hidden><div id="tourCap"><div id="tourCount"></div><div id="tourTitle"></div><p id="tourText"></p><div id="tourBarWrap"><div id="tourBar"></div></div><div class="tourctl"><button id="tourPrev">‹ Back</button><button id="tourPp">Pause</button><button id="tourNext">Next ›</button><button id="tourSpeed">1×</button><button id="tourFs">Fullscreen</button><button id="tourExit">Exit</button><div id="tourDots"></div></div><div class="tourkeys">Space: pause · ← →: previous / next · F: fullscreen · Esc: exit</div></div></div><div id="err" hidden>The 3D viewer could not load. Check your connection and reload.</div><div id="hud" hidden><div class="hud-t"><b id="hudName"></b><span id="hudSub"></span></div><div class="hud-b"><button class="chip" id="hudPrev">Previous room</button><button class="chip" id="hudNext">Next room</button><button class="chip" id="hudRoam" aria-pressed="false">Free walk: off</button><button class="chip" id="hudLeave">Leave</button></div><div class="hud-b" id="hudLvWrap" hidden><span class="hud-l">Level (lift):</span><span class="hud-b" id="hudLv"></span></div><div class="hud-h" id="hudHelp">W A S D or arrow keys: move. Drag: look. Q and E: turn. Shift: faster. N and P: next and previous room. Esc: leave.</div></div>
@@ -698,10 +703,11 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
   G.ctxQ = newGroup(false);
   bx(-44, 50, -0.14, -0.08, -34, 34, M(0xc6d0bb), G.ctxQ);                // grass at the edges
   bx(-14, 38, -0.12, -0.04, -23, 25, M(0xc4c2bb), G.ctxQ);                // grey pavers around the church
-  bx(-40, -14, -0.12, -0.03, -13, 15, M(0x77797c), G.ctxQ);               // asphalt car park in the west
+  bx(-40, -17, -0.12, -0.03, -13, 15, M(0x77797c), G.ctxQ);               // asphalt car park in the west (shortened for the café garden)
+  bx(-17, -10.5, -0.12, -0.025, -13, -4.6, M(0xaebf9a), G.ctxQ);          // café garden: lawn west of the café building
   (function () {
     var ln = [], rk = [], q;
-    for (q = 0; q < 10; q++) { ln.push([-38 + q * 2.4, -0.025, -9.5]); ln.push([-38 + q * 2.4, -0.025, 10.5]); }
+    for (q = 0; q < 9; q++) { ln.push([-38 + q * 2.4, -0.025, -9.5]); ln.push([-38 + q * 2.4, -0.025, 10.5]); }
     instanced(G.ctxQ, new T.BoxGeometry(0.1, 0.01, 4.8), 0xf1f1ec, ln);
     for (q = 0; q < 22; q++) { rk.push([6 + q * 0.9, 0.36, 12.6]); rk.push([6 + q * 0.9, 0.36, 15.4]); }
     instanced(G.ctxQ, new T.BoxGeometry(0.05, 0.8, 0.7), 0x4a4f54, rk);
@@ -1571,7 +1577,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
   function choirHoles(i) { return [{ x0: i === 0 ? -6.5 : -5.96, x1: -3.9, z0: 0.4, z1: 1.3 }]; }
   function coreHoles(i) { return [{ x0: -9.55, x1: -8.05, z0: 5.35, z1: 6.85 }, { x0: i === 0 ? -8.7 : -8.16, x1: -6.1, z0: 8.1, z1: 9.0 }]; }
   // street front of the take-away café: hatch with awning, sign, blade sign and a small terrace
-  function buildCafeFront(gExt, dy) {
+  function buildCafeFront(gExt, dy, noTerrace) {
     dy = dy || 0;
     var zf = -11.85, dark = M(0x2a2f35), oak = M(0xb08a5a);
     bx(-6.8, -3.4, 0.95, 2.25, zf - 0.05, zf, dark, gExt);
@@ -1584,6 +1590,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
     fb(gExt, 0.05, 0.05, 0.9, -9.3, 2.75 + dy, zf - 0.45, K.dark);
     var bs = signMesh('CAFÉ', 0.8, 0.55, '#d9a21f', '#2a2f35'); bs.position.set(-9.3, 2.45 + dy, zf - 0.7); bs.rotation.y = -Math.PI / 2; gExt.add(bs);
     // terrace
+    if (noTerrace) return;
     bx(-8.8, -2.2, 0.0, 0.08, -14.4, zf - 0.05, M(0xb08a5a), gExt);
     var hedge = M(0x5f9159), wood = M(0x6a5642);
     [[-8.8, -2.2, -14.4, -14.2], [-8.8, -8.6, -14.4, zf - 0.05], [-2.4, -2.2, -14.4, zf - 0.05]].forEach(function (q) { bx(q[0], q[1], 0.08, 0.55, q[2], q[3], wood, gExt); bx(q[0], q[1], 0.55, 0.85, q[2], q[3], hedge, gExt); });
@@ -2168,7 +2175,35 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
     bx(-5.1, -5.02, 1.7, 2.58, -3.75, -3.55, M(0x2a2f35), pg); bx(-2.38, -2.3, 1.7, 2.58, -3.75, -3.55, M(0x2a2f35), pg);
     bx(-5.02, -2.38, 1.78, 2.5, -3.68, -3.62, mat.glass, pg);
     var osg = signMesh('ORDER HERE TOO', 2.0, 0.4, '#2b6f77', '#ffffff'); osg.position.set(-3.7, 2.95, -3.5); pg.add(osg);
-    A(gGround, 'Library reading hall', 'library2', 0.5, 26.5, 0, 5.4, -4.0, 4.0, 'Ground floor');
+    var libHall = A(gGround, 'Library reading hall', 'library2', 0.5, 26.5, 0, 5.4, -4.0, 4.0, 'Ground floor');
+    // the modular library: the same hall in three uses (library, events, reception). Furniture is on castors; buttons in the panel switch the layout
+    (function (L) {
+      var par = L.fg.parent, cx = 13.5, ev = new T.Group(), rc = new T.Group();
+      [ev, rc].forEach(function (g) { g.position.copy(L.fg.position); g.visible = false; par.add(g); });
+      // events: low stage and screen in the east bay, about 200 chairs in rows, shelf units parked at the west end
+      fb(ev, 4.0, 0.4, 6.4, 24.6 - cx, 0, 0, 0x6a5642); fb(ev, 0.6, 1.1, 0.5, 23.2 - cx, 0.4, -2.2, 0x3a424a);
+      fb(ev, 0.08, 2.0, 4.2, 26.35 - cx, 1.4, 0, 0xf4f4f1);
+      for (var xr = 6.0; xr <= 20.3; xr += 0.95) for (var sd = -1; sd <= 1; sd += 2) for (var zc = 0.75; zc <= 3.8; zc += 0.5) {
+        var z = sd * zc; fb(ev, 0.44, 0.05, 0.44, xr - cx, 0.43, z, 0x6f7d89); fb(ev, 0.05, 0.42, 0.44, xr - 0.2 - cx, 0.48, z, 0x6f7d89);
+      }
+      for (var i = 0; i < 4; i++) { fb(ev, 0.6, 1.9, 1.9, 0.9 - cx, 0, -3.1 + i * 2.05, 0xc9a272); fb(ev, 0.6, 1.9, 1.9, 1.7 - cx, 0, -3.1 + i * 2.05, 0xc9a272); }
+      // reception: high round tables, a buffet along the north side, a bar counter in the east and exhibition boards along the arcades
+      [[5, -1.6], [5, 1.6], [8.5, 0], [12, -1.6], [12, 1.6], [15.5, 0], [19, -1.6], [19, 1.6]].forEach(function (q) {
+        fcyl(rc, 0.35, 0.04, q[0] - cx, 1.08, q[1], 0xf4f4f1); fcyl(rc, 0.04, 1.08, q[0] - cx, 0, q[1], 0x707a84); fcyl(rc, 0.25, 0.02, q[0] - cx, 0, q[1], 0x707a84);
+      });
+      for (var j = 0; j < 4; j++) { fb(rc, 0.6, 1.9, 1.9, 0.9 - cx, 0, -3.1 + j * 2.05, 0xc9a272); fb(rc, 0.6, 1.9, 1.9, 1.7 - cx, 0, -3.1 + j * 2.05, 0xc9a272); }   // shelf units parked at the west end
+      fb(rc, 7.5, 0.05, 0.8, 11 - cx, 0.85, -3.4, 0xf4f4f1); fb(rc, 7.5, 0.85, 0.75, 11 - cx, 0, -3.4, 0xe9e4dc);
+      fb(rc, 1.0, 1.1, 3.6, 23.5 - cx, 0, 0, 0x3a424a); fb(rc, 1.2, 0.05, 3.8, 23.5 - cx, 1.1, 0, 0xc9a272);
+      [3.6, 8.2, 12.8, 17.4, 22.0].forEach(function (x) { [-3.85, 3.85].forEach(function (z) { fb(rc, 1.8, 1.8, 0.05, x - cx, 0.3, z, 0xf4f4f1); fb(rc, 0.04, 0.3, 0.04, x - 0.8 - cx, 0, z, 0x707a84); fb(rc, 0.04, 0.3, 0.04, x + 0.8 - cx, 0, z, 0x707a84); }); });
+      var modes = { library: L.fg, events: ev, reception: rc };
+      var box = document.getElementById('hallModes');
+      if (box) box.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-hall]'); if (!b) return;
+        Object.keys(modes).forEach(function (k) { modes[k].visible = (k === b.dataset.hall); });
+        box.querySelectorAll('[data-hall]').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+        var n = document.getElementById('hallNote'); if (n) n.textContent = b.dataset.note;
+      });
+    })(libHall);
     A(gGround, 'Book stacks, south aisle west', 'stacks', 4.5, 12.2, 0, 3.2, 4.9, 8.6, 'Ground floor');
     A(gGround, 'Book stacks, south aisle east', 'stacks', 19.6, 26.5, 0, 3.2, 4.9, 8.6, 'Ground floor');
     // between the two stacks in the south aisle: two small study rooms on the ground floor (same type as on level +1)
@@ -2308,7 +2343,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
 
     var floors = [2.9, 5.6, 9.0, 12.3];   // the extension floors meet the church floors, so the bridges are level and need no ramp
     // north volume above the café: lift and stair core and bathrooms on every floor. South volume: only the bicycle store, one storey.
-    volume(gExt, -10.5, X0 - 0.3, 0, 12.1, -11.85, -4.6, [2.9, 5.6, 9.0]);   // the top level of the café building is gone: its roof at 12.3 m is a terrace
+    volume(gExt, -10.5, X0 - 0.3, 0, 12.1, -11.85, -4.6, [2.9, 5.6, 9.0]);   // the top level of the café building is gone: its roof at 12.3 m is a technical roof (heat pumps, solar panels)
     bx(-10.5, X0 - 0.3, -0.08, 0.02, -11.85, -4.6, mat.slab, gExt);
     volume(gExt, -10.5, X0 - 0.3, 0, 3.1, 4.6, 11.85, []);
     bx(-10.5, X0 - 0.3, -0.08, 0.02, 4.6, 11.85, mat.slab, gExt);
@@ -2318,7 +2353,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
       if (BUILD_SC) DECKS.push({ scen: BUILD_SC, x0: -10.4, x1: -7.9, z0: -4.8, z1: 4.8, y: y });
       var nbW = Math.ceil((y - (i ? floors[i - 1] : 0)) / 2 / 0.19);
       holeSlab(gExt, -10.4, -7.9, y - 0.2, y, -4.8, 4.8, [{ x0: -9.15, x1: -8.25, z0: 1.4, z1: 1.4 + nbW * 0.26 + 0.05 }, { x0: -10.35, x1: -8.85, z0: -4.55, z1: -3.05 }]);
-      // north end of the glazed wing: fixed glass and one fire door (EI60, 0.95 m clear) into the café building (level +4: onto the roof terrace)
+      // north end of the glazed wing: fixed glass and one fire door (EI60, 0.95 m clear) into the café building (level +4: onto the technical roof, maintenance only)
       (function () {
         var GL = mat.glass, FR = M(0x707a84), zd = -4.66, hh = (i < 3 ? floors[i + 1] : 16.2) - 0.2 - y;
         bx(-10.4, -8.85, y, y + hh, zd - 0.02, zd + 0.02, GL, gExt); bx(-8.85, -7.9, y + 2.1, y + hh, zd - 0.02, zd + 0.02, GL, gExt);
@@ -2347,31 +2382,32 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
         R(gExt, 'Toilets and showers, men, level +' + (i + 1), 'wc3', -5.7, -0.5, y, y + 2.4, -11.65, -8.3, C.bath, 'xmin', 'Level +' + (i + 1), { dl: 0.325, sign: 0x4a7bd0 });
         R(gExt, 'Toilets and showers, women, level +' + (i + 1), 'wc3w', -5.7, -0.5, y, y + 2.4, -8.2, -4.8, C.bath, 'xmin', 'Level +' + (i + 1), { dl: -0.9, sign: 0xd0679a });
       } else {
-        // top: the roof of the café building is a terrace, 67 m², reached from the glazed wing (stair and lift) through the fire door
-        var tr = A(gExt, 'Roof terrace on the café building, about 67 m²', 'terrace7', -10.3, -0.5, y, y + 2.0, -11.65, -4.8, 'Level +4', { furn: false, sx: 0, sz: 0, fm: 0.2 });
+        // top: the roof of the café building is a technical roof: heat pumps (outdoor units) and solar panels; the fire door from the glazed wing is for maintenance only
+        var tr = A(gExt, 'Technical roof: heat pumps and solar panels', 'storage', -10.3, -0.5, y, y + 1.2, -11.65, -4.8, 'Level +4', { furn: false, sx: 0, sz: 0, fm: 0.2, m2: 67.0 });
         (function (g) {
-          var WOOD = 0xb08a5a, PL = 0x5f9159, cx0 = -5.4, cz0 = -8.225;
+          var cx0 = -5.4, cz0 = -8.225;
           function P(wx, wz) { return [wx - cx0, wz - cz0]; }
-          var d = P(-5.4, -8.225); fb(g, 9.8, 0.04, 6.85, d[0], 0.0, d[1], WOOD);
-          // glass guard and steel rail on the north, west and east edge
-          var GLg = mat.glass, RL = M(0x707a84);
-          bx(-10.5, -0.3, y, y + 1.1, -11.85, -11.81, GLg, gExt); bx(-10.5, -0.3, y + 1.1, y + 1.16, -11.88, -11.78, RL, gExt);
-          bx(-10.5, -10.46, y, y + 1.1, -11.85, -4.6, GLg, gExt); bx(-10.54, -10.44, y + 1.1, y + 1.16, -11.85, -4.6, RL, gExt);
-          bx(-0.34, -0.3, y, y + 1.1, -11.85, -4.6, GLg, gExt); bx(-0.36, -0.26, y + 1.1, y + 1.16, -11.85, -4.6, RL, gExt);
-          for (var gxp = -10.5; gxp <= -0.29; gxp += 1.7) bx(gxp - 0.03, gxp + 0.03, y, y + 1.16, -11.88, -11.78, RL, gExt);
-          // planters with shrubs along the north edge and a hedge corner at the west
-          for (var pxx = -9.6; pxx < -1.0; pxx += 2.6) { var pp = P(pxx, -11.3); fb(g, 1.8, 0.45, 0.5, pp[0], 0, pp[1], 0x6a5642); fb(g, 1.6, 0.5, 0.4, pp[0], 0.45, pp[1], PL); }
-          // four bistro tables and a long communal table with benches
-          [[-9.2, -10.3], [-7.0, -10.3], [-4.8, -10.3], [-2.6, -10.3]].forEach(function (q, ti) {
-            var t = P(q[0], q[1]); fcyl(g, 0.4, 0.04, t[0], 0.72, t[1], K.oak); fcyl(g, 0.04, 0.72, t[0], 0, t[1], K.steel);
-            chair(g, t[0] - 0.7, t[1], Math.PI / 2, K.fab2, true); chair(g, t[0] + 0.7, t[1], -Math.PI / 2, K.fab2, true);
-            if (ti % 2 === 0) { fcyl(g, 0.03, 2.1, t[0], 0, t[1] + 0.5, K.steel); fcyl(g, 1.1, 0.08, t[0], 2.2, t[1] + 0.5, ti ? 0x2b6f77 : 0xd9a21f); }
+          var d = P(-5.4, -8.225); fb(g, 9.8, 0.05, 6.85, d[0], 0.0, d[1], 0x9a9a97);
+          var wk = P(-8.4, -8.0); fb(g, 1.1, 0.07, 6.2, wk[0], 0.0, wk[1], 0xd8d6d0);
+          var PW = mat.newWall, RL = M(0x707a84);
+          bx(-10.5, -0.3, y, y + 0.5, -11.85, -11.65, PW, gExt); bx(-10.5, -10.3, y, y + 0.5, -11.85, -4.6, PW, gExt); bx(-0.5, -0.3, y, y + 0.5, -11.85, -4.6, PW, gExt);
+          bx(-10.5, -0.3, y + 1.06, y + 1.1, -11.79, -11.71, RL, gExt); bx(-10.44, -10.36, y + 1.06, y + 1.1, -11.85, -4.6, RL, gExt); bx(-0.44, -0.36, y + 1.06, y + 1.1, -11.85, -4.6, RL, gExt);
+          for (var px = -10.4; px <= -0.3; px += 1.7) bx(px - 0.025, px + 0.025, y + 0.5, y + 1.1, -11.77, -11.73, RL, gExt);
+          for (var pz = -11.75; pz <= -4.6; pz += 1.7) { bx(-10.425, -10.375, y + 0.5, y + 1.1, pz - 0.025, pz + 0.025, RL, gExt); bx(-0.425, -0.375, y + 0.5, y + 1.1, pz - 0.025, pz + 0.025, RL, gExt); }
+          var fr = P(-5.6, -5.9); fb(g, 3.9, 0.3, 1.1, fr[0], 0.05, fr[1], 0x5a5f64);
+          [-7.0, -5.6, -4.2].forEach(function (x) {
+            var u = P(x, -5.9); fb(g, 1.2, 1.25, 0.5, u[0], 0.35, u[1], 0xe8e8e4);
+            var fan = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 0.02, 24), mc(0x2a2f35)); fan.rotation.x = Math.PI / 2; fan.position.set(u[0], 1.01, u[1] + 0.26); g.add(fan);
+            var hub = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.03, 12), mc(0x9aa1a8)); hub.rotation.x = Math.PI / 2; hub.position.set(u[0], 1.01, u[1] + 0.275); g.add(hub);
           });
-          var lt = P(-5.9, -6.6); fb(g, 4.4, 0.05, 0.9, lt[0], 0.72, lt[1], K.oak);
-          [-2, -1, 0, 1, 2].forEach(function (k) { fb(g, 0.06, 0.7, 0.8, lt[0] + k * 0.85, 0, lt[1], K.steel); });
-          [-0.75, 0.75].forEach(function (dz) { fb(g, 4.2, 0.05, 0.35, lt[0], 0.42, lt[1] + dz, K.ash); });
-          // two sun loungers by the east edge
-          [-7.2, -5.9].forEach(function (zz) { var lp = P(-1.5, zz); fb(g, 1.9, 0.18, 0.65, lp[0], 0.1, lp[1], K.white); fb(g, 0.6, 0.35, 0.65, lp[0] + 0.75, 0.2, lp[1], K.white); });
+          var dc = P(-7.85, -5.9); fb(g, 0.25, 0.2, 0.2, dc[0], 0.35, dc[1], 0x5a5f64);
+          [-11.0, -9.4, -7.8].forEach(function (zr) {
+            for (var xp = -7.45; xp + 1.05 <= -0.75; xp += 1.08) {
+              var c = P(xp + 0.52, zr), pn = new T.Mesh(new T.BoxGeometry(1.02, 0.04, 1.0), mc(0x1f2f45)); pn.position.set(c[0], 0.45, c[1]); pn.rotation.x = 0.26; g.add(pn);
+            }
+            var r0 = P(-4.1, zr); fb(g, 6.7, 0.06, 0.06, r0[0], 0.25, r0[1] + 0.42, 0x8d8f8c); fb(g, 6.7, 0.06, 0.06, r0[0], 0.5, r0[1] - 0.42, 0x8d8f8c);
+          });
+          [-11.0, -9.4, -7.8].forEach(function (zr) { var c = P(-9.55, zr), pn = new T.Mesh(new T.BoxGeometry(1.3, 0.04, 1.0), mc(0x1f2f45)); pn.position.set(c[0], 0.45, c[1]); pn.rotation.x = 0.26; g.add(pn); });
         })(tr.fg);
       }
     });
@@ -2379,7 +2415,25 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
     FURN.cafe7(cafeA.fg, cafeA.lw - 0.4, cafeA.ld - 0.4, 2.7);
     R(gExt, 'Café storage', 'storage', -2.9, -0.5, 0.06, 2.7, -11.6, -9.2, 0xd6d0bf, 'zmax', 'Ground floor', { dl: 0, fire: 'EI60' });
     var cfg = new T.Group(); gExt.add(cfg); EXATT.push({ g: cfg, ref: cafeA });
-    buildCafeFront(cfg, -0.4);
+    buildCafeFront(cfg, -0.4, true);
+    // garden terrace of the café on the west side (garden side), about 36 m²: wooden deck on the lawn, glazed double door from the café, hedge to the car park
+    (function (g) {
+      var X0g = -16.2, X1g = -10.55, Z0g = -11.6, Z1g = -5.2, oak = M(0xb08a5a), hedge = M(0x5f9159), wood = M(0x6a5642), FRM = M(0x3a424a);
+      bx(X0g, X1g, 0.0, 0.1, Z0g, Z1g, oak, g);
+      [[X0g - 0.5, X0g, Z0g - 0.5, Z1g], [X0g - 0.5, X1g, Z0g - 0.5, Z0g]].forEach(function (q) { bx(q[0], q[1], 0.0, 0.45, q[2], q[3], wood, g); bx(q[0] + 0.05, q[1] - 0.05, 0.45, 1.0, q[2] + 0.05, q[3] - 0.05, hedge, g); });
+      var xw = -10.5;
+      bx(xw - 0.1, xw, 0.0, 2.45, -9.1, -7.3, FRM, g); bx(xw - 0.12, xw - 0.02, 0.05, 2.35, -9.0, -7.4, mat.glass, g); bx(xw - 0.13, xw - 0.01, 0.05, 2.35, -8.22, -8.18, FRM, g);
+      [-10.6, -6.0].forEach(function (zc) { bx(xw - 0.1, xw, 0.8, 2.4, zc - 0.75, zc + 0.75, FRM, g); bx(xw - 0.12, xw - 0.02, 0.86, 2.34, zc - 0.69, zc + 0.69, mat.glass, g); });
+      quad([xw, 2.75, -9.6], [xw, 2.75, -6.8], [xw - 1.6, 2.45, -6.8], [xw - 1.6, 2.45, -9.6], M(0x2b6f77), g);
+      var gs = signMesh('CAFÉ GARDEN', 1.8, 0.32, '#2b6f77', '#ffffff'); gs.position.set(xw - 0.05, 2.95, -8.2); gs.rotation.y = -Math.PI / 2; g.add(gs);
+      var tg = new T.Group(); tg.position.y = 0.1; g.add(tg);
+      [[-14.9, -10.6], [-12.9, -10.6], [-14.9, -8.2], [-12.9, -8.2], [-14.9, -5.9]].forEach(function (q, ti) {
+        fcyl(tg, 0.4, 0.04, q[0], 0.7, q[1], K.oak); fcyl(tg, 0.04, 0.7, q[0], 0, q[1], K.steel);
+        chair(tg, q[0] - 0.7, q[1], Math.PI / 2, K.fab2, true); chair(tg, q[0] + 0.7, q[1], -Math.PI / 2, K.fab2, true);
+        if (ti === 0 || ti === 3) { fcyl(tg, 0.03, 2.1, q[0], 0, q[1], K.steel); var um = new T.Mesh(new T.ConeGeometry(1.2, 0.35, 10), mc(ti ? 0x2b6f77 : 0xd9a21f)); um.position.set(q[0], 2.25, q[1]); tg.add(um); }
+      });
+      fb(tg, 0.6, 0.05, 2.4, -11.2, 0.72, -10.5, K.oak); fb(tg, 0.05, 0.72, 2.2, -11.2, 0, -10.5, K.steel);
+    })(cfg);
     var bikes = [];
     [5.6, 6.7, 7.8, 8.9, 10.0].forEach(function (bz) { for (var bxx = -9.6; bxx <= -1.4; bxx += 0.7) bikes.push([bxx, 0.5, bz]); });
     var bkA = A(gExt, 'Bicycle parking', 'bikes', -10.3, -0.5, 0, 2.7, 4.8, 11.6, 'Ground floor', { furn: false });
@@ -2416,7 +2470,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
     part('s7_l3', 'Level +3: student rooms', gL3, { scen: 's7', color: '#7fb069', info: 'Level +3: 10 single student rooms, five on each side of the corridor, floor at 9.0 m. The last bay stays open, with a glass guard at the end of the corridor, so the organ and the end wall remain visible from the nave.' });
     part('s7_l4', 'Level +4: community kitchen', gL4, { scen: 's7', color: '#5aa6d1', info: 'Level +4, floor at 12.3 m: no rooms any more, one very large community kitchen with dining tables, two islands with stools and sofas under the ridge, about 130 m². It is the only kitchen of the building and serves all residents. On the south side a glass door leads to a small roof terrace of about 14 m² in a recess of the roof slope, with bistro tables, glazed sides and a glass guard. Our Advice 1 check: the roof section leaves less than 2.20 m at the sides, which is fine for a kitchen but not for bedrooms.' });
     part('s7_dorm', 'Dormers and roof windows', gDorm, { scen: 's7', color: '#6d737b', info: 'Roof windows on the north and south roof slopes (level +3) bring daylight to the level +3 rooms. The level +2 student rooms sit behind the lower aisle roofs, so each has its own roof window in the aisle roof (1.4 × 2 m) and a window of 1.5 × 1.7 m in the nave wall behind it: light falls through the roof void into the room. Heritage question: can rooflights and wall openings be introduced in the aisle roofs and the nave walls? With the red tiles they will show clearly.' });
-    part('s7_ext', 'West extension', gExt, { scen: 's7', color: '#e3dccb', lat: [-26, 0, 0], info: 'Two new volumes beside the choir, and the glazed wing between them. North volume: the take-away café (about 58 m² plus a storage room of about 5 m²) on the ground floor; level +1 is one storage hall for the café of about 64 m², entered only with a transponder through a fire door; levels +2 and +3 each hold a men\'s and a women\'s toilet room with three cubicles, three washbasins and two walk-in showers; the top level is gone: its roof at 12.3 m is a terrace of about 67 m² with planters, bistro tables, a communal table and loungers, behind a glass guard. South volume: only the bicycle store (about 67 m²), one storey. The floors of the north volume are drawn at 2.9, 5.6, 9.0 and 12.3 m so that they meet the aisle galleries and the nave floors. The glazed wing (2.5 m wide) is the main entrance and holds the lift (1.5 × 1.5 m shaft, doors to the south, stops at all levels) at its north end and the U-shaped stair (1.9 m wide, steps of about 17 to 19 cm) in its south part. A fire door (EI60, 0.95 m clear) at the north end of the wing on every level leads to the café building floors and, on level +4, onto the terrace; the three bridges through the west gable have EI60 fire doors at their ends.' });
+    part('s7_ext', 'West extension', gExt, { scen: 's7', color: '#e3dccb', lat: [-26, 0, 0], info: 'Two new volumes beside the choir, and the glazed wing between them. North volume: the take-away café (about 58 m² plus a storage room of about 5 m²) on the ground floor; level +1 is one storage hall for the café of about 64 m², entered only with a transponder through a fire door; levels +2 and +3 each hold a men\'s and a women\'s toilet room with three cubicles, three washbasins and two walk-in showers; the top level is gone: its roof at 12.3 m is a technical roof of about 67 m² with three heat-pump outdoor units and about 25 solar panels, behind a low parapet; the fire door from the glazed wing is for maintenance only. On the garden side in the west, a café terrace of about 36 m² is reached through a glazed double door. South volume: only the bicycle store (about 67 m²), one storey. The floors of the north volume are drawn at 2.9, 5.6, 9.0 and 12.3 m so that they meet the aisle galleries and the nave floors. The glazed wing (2.5 m wide) is the main entrance and holds the lift (1.5 × 1.5 m shaft, doors to the south, stops at all levels) at its north end and the U-shaped stair (1.9 m wide, steps of about 17 to 19 cm) in its south part. A fire door (EI60, 0.95 m clear) at the north end of the wing on every level leads to the café building floors and, on level +4, onto the terrace; the three bridges through the west gable have EI60 fire doors at their ends.' });
     part('s7_organ', 'Organ gallery', gOrg, { scen: 's7', color: '#b08d5e', lat: [34, 0, 0], stack: false, info: 'The organ gallery over the main entrance is kept and used as a reading balcony at level +2, with the organ cases on both sides of the tower. The position and size are estimated from the photos.' });
     PARTS.s7_ext.stack = false;
     SC.s7 = { parts: ['s7_entry', 's7_cafe', 's7_ground', 's7_study', 's7_l1', 's7_l2', 's7_l3', 's7_l4', 's7_dorm', 's7_organ', 's7_ext'] };
@@ -2431,7 +2485,8 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
     addLabel('Café inside, glass wall to the library', -2.3, 2.6, 0, gCafe);
     addLabel('Stair in the glazed wing', -9.15, 4.6, 2.9, gExt);
     addLabel('Lift', -9.6, 3.2, -3.8, gExt);
-    addLabel('Roof terrace on the café building, about 67 m²', -5.4, 14.2, -8.2, gExt);
+    addLabel('Technical roof: heat pumps and solar panels', -5.4, 14.2, -8.2, gExt);
+    addLabel('Garden terrace of the café, about 36 m²', -13.4, 2.6, -8.4, gExt);
     addLabel('Bicycle parking, about 67 m², one storey', -5.5, 2.6, 8.2, gExt);
     addLabel('Level +1: 14 study rooms', 32.5, 4.2, 0, gL1);
     addLabel('Level +2: 10 rooms', 32.5, 8.7, 0, gL2);
@@ -2595,11 +2650,11 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
       concept: 'S6+ redrawn closer to the real church and with full access. The shell follows the site photos: red clay roofs, three round-headed windows in every bay, octagonal piers, the tiled floor, the blind arch of the west gable and a belfry with a pyramidal roof. Every level is reached by stair, the nave floors and the extension also by lift, the extension floors meet the church floors without a ramp, the organ gallery is kept as a reading balcony, and the top floor is one very large community kitchen instead of bedrooms.',
       gfa: [['Status', 'Our proposal, not in the study'], ['Ground floor', 'about 880 m², estimate'], ['Study rooms', '14 on level +1, 2 on the ground floor'], ['Bedrooms', '20 single student rooms']],
       programme: [
-        ['Ground floor, public library', ['Reading hall in the nave, about 210 m², with the tiled floor, long tables, shelving around the piers and two rows of shelf units', 'Book stacks in the south aisle (about 55 m², beside the lift and stair core) and in the east part of the north aisle (about 33 m²)', 'Two small study rooms between the stacks of the south aisle', 'A stair at the west end of each side aisle; a lift and a stair in the glazed wing at the back, which is the main entrance', '2 locker rooms in the north aisle, about 14 m² each, one men\'s and one women\'s toilet, about 6 m² each', 'Take-away café, about 58 m², with a storage room of about 5 m², on the ground floor of the north-west volume, with a hatch, a sign and a small outside terrace', 'Café inside on the choir platform, about 45 m², with a second order counter, separated from the reading hall by a glass wall with a glass door', 'Main entrance in the glazed wing at the back: a 3 m portal with two sliding doors and a canopy, the lift and the stair; a 2.2 m opening in the west wall of the choir leads on to the café inside and the reading hall', 'Bicycle parking, about 67 m², in the one-storey south-west volume, nothing above it']],
+        ['Ground floor, public library', ['Reading hall in the nave, about 210 m², with the tiled floor, long tables, shelving around the piers and two rows of shelf units', 'Book stacks in the south aisle (about 55 m², beside the lift and stair core) and in the east part of the north aisle (about 33 m²)', 'Two small study rooms between the stacks of the south aisle', 'A stair at the west end of each side aisle; a lift and a stair in the glazed wing at the back, which is the main entrance', '2 locker rooms in the north aisle, about 14 m² each, one men\'s and one women\'s toilet, about 6 m² each', 'Take-away café, about 58 m², with a storage room of about 5 m², on the ground floor of the north-west volume, with a hatch and a sign to the street, and a garden terrace of about 36 m² on the west side, reached through a glazed double door', 'Café inside on the choir platform, about 45 m², with a second order counter, separated from the reading hall by a glass wall with a glass door', 'Main entrance in the glazed wing at the back: a 3 m portal with two sliding doors and a canopy, the lift and the stair; a 2.2 m opening in the west wall of the choir leads on to the café inside and the reading hall', 'Bicycle parking, about 67 m², in the one-storey south-west volume, nothing above it']],
         ['Level +1, floor at 2.9 m', ['14 small study rooms of about 7 m², seven in each side aisle', 'Stair from the ground floor in each aisle (the two small lifts are deleted)', 'The whole floor above the café is one storage hall for the café, about 64 m², without separate rooms; access only with a transponder through a fire door (EI60) from the glazed wing, no toilets on this level of the extension']],
         ['Level +2, floor at 5.6 m', ['10 single student rooms, each with an alcove under the sloping aisle roof and a roof window directly above it', 'Corridor to the organ gallery, used as a reading balcony', 'Toilets and showers in the café building; lift and stair in the glazed wing: 3 men\'s and 3 women\'s toilets, 2 showers in each room']],
         ['Level +3, floor at 9.0 m', ['10 single student rooms', 'Open last bay with a glass guard, so the organ stays visible', 'Toilets and showers in the café building; lift and stair in the glazed wing: 3 men\'s and 3 women\'s toilets, 2 showers in each room']],
-        ['Level +4, floor at 12.3 m', ['One very large community kitchen with dining places and sofas under the ridge, about 130 m², no rooms', 'Small roof terrace of about 14 m² on the south side, cut into the roof slope, reached through a glass door', 'The top level of the café building is gone: its roof is a terrace of about 67 m², reached from the glazed wing through a fire door. No toilets on this level: the nearest are on level +3 (one lift stop down).']]
+        ['Level +4, floor at 12.3 m', ['One very large community kitchen with dining places and sofas under the ridge, about 130 m², no rooms', 'Small roof terrace of about 14 m² on the south side, cut into the roof slope, reached through a glass door', 'The top level of the café building is gone: its roof is a technical roof of about 67 m² with heat pumps and solar panels; the solar power goes to the student rooms and keeps their energy costs low. Maintenance access from the glazed wing through a fire door. No toilets on this level: the nearest are on level +3 (one lift stop down).']]
       ],
       parking: [['Car spaces required', 'still to be calculated'], ['Bicycle spaces required', 'still to be calculated'], ['Bicycle spaces proposed', 'about 60 in the one-storey 67 m² store']],
       score: null,
@@ -2632,7 +2687,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
   var active = 's4';
   var vis = {};
   Object.keys(PARTS).forEach(function (k) { vis[k] = true; });
-  vis.context = true;
+  vis.context = false;
   var xrayOp = 0.2;
   function applyVisibility() {
     Object.keys(PARTS).forEach(function (k) {
@@ -3513,7 +3568,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
   });
 
   /* ================= people: seated, working, walking ================= */
-  var PEOPLE = [], peopleOn = true, peopleClock = 0;
+  var PEOPLE = [], peopleOn = false, peopleClock = 0;
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   var P_SHIRT = [0x4f7cac, 0xc2705a, 0x7da46b, 0xd9b44a, 0x8e6bbf, 0x2f6f6b, 0xb04a4a, 0xe8e8e8, 0x3c444d, 0xe39a6b];
   var P_PANTS = [0x2d3340, 0x4a4f5a, 0x6b5b4a, 0x33404d, 0x5a5a5a];
@@ -4015,7 +4070,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
       cam: function (k) { return { p: orbit(C, 82, 62, 120, 250, 36, 24)(k), t: C }; } });
     S.push({ title: 'The glazed wing: new main entrance', text: 'Towards Clemenspoort the glazed wing holds the entrance, the lift and the stair. The old brown wall in front of it is gone.', dur: 10, mode: 'ext', blend: 2.5,
       cam: function (k) { var c = V3(-9, 4, 0); return { p: orbit(c, 27, 17, 215, 168, 9, 5)(k), t: c }; } });
-    S.push({ title: 'Roof terrace on the café building', text: 'The top level of the café building became a roof terrace of about 67 m², reached by the lift without a step.', dur: 9, mode: 'ext', blend: 2.5,
+    S.push({ title: 'Technical roof and garden terrace', text: 'The roof of the café building carries heat pumps and solar panels for the student rooms. The café terrace is now on the ground, on the garden side in the west.', dur: 9, mode: 'ext', blend: 2.5,
       cam: function (k) { var c = V3(-5.5, 11, -8); return { p: orbit(c, 30, 20, 255, 320, 24, 17)(k), t: c }; } });
     S.push({ title: 'The church from Voskenslaan', text: 'From the east the church looks as it does today. All new elements sit at the quiet west end.', dur: 9, mode: 'ext', blend: 2.5,
       cam: function (k) { return { p: orbit(C, 66, 56, 335, 20, 20, 16)(k), t: V3(9, 8, 0) }; } });
@@ -4032,11 +4087,10 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
     [['Entrance', 'Main entrance: the glazed wing with a portal, a canopy, lift and stair.'],
      ['Library reading hall', 'Reading hall in the nave: long tables, shelving around the piers.'],
      ['Student room 2.06', 'Student room on level +2: bed, desk and an alcove under the sloping aisle roof with a roof window directly above it.'],
-     ['Community kitchen and dining hall', 'Very large community kitchen and dining hall for all residents, under the ridge.'],
-     ['Roof terrace on the café building, about 67 m²', 'The roof terrace on the café building: planters, bistro tables, a glass guard.']].forEach(function (q) {
+     ['Community kitchen and dining hall', 'Very large community kitchen and dining hall for all residents, under the ridge.']].forEach(function (q) {
       var r = Rm(q[0]); if (!r) return; var sh = roomShot('s7', r); sh.title = r.name.replace(/, about.*/, ''); sh.text = q[1]; S.push(sh);
     });
-    S.push({ title: 'S7 at a glance', text: 'Public library and café below, 20 student rooms (12.5 to 19 m² net) above, community kitchen and roof terraces. A team hypothesis, still to be tested against zoning, fire protection, heritage and cost.', dur: 12, mode: 'ext', fade: true,
+    S.push({ title: 'S7 at a glance', text: 'Public library and café below, 20 student rooms (12.5 to 19 m² net) above, community kitchen, a garden terrace and a technical roof with solar panels. A team hypothesis, still to be tested against zoning, fire protection, heritage and cost.', dur: 12, mode: 'ext', fade: true,
       cam: function (k) { return { p: orbit(C, 90, 104, 200, 120, 46, 58)(k), t: C }; } });
     return S;
   }
@@ -4055,7 +4109,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
     ['Organ gallery, reading balcony', 'Organ gallery reading balcony', 'Along the 1.8 m corridor to the east end: the organ gallery is kept as a quiet reading balcony that overlooks the nave.'],
     ['Community kitchen and dining hall', 'Community kitchen under the ridge', 'Two floors up by lift: one large kitchen for all 20 residents, about 130 m², with dining tables, two islands and sofas.'],
     ['Roof terrace, about 14 m²', 'Small roof terrace', 'A glass door leads from the kitchen onto a terrace of about 14 m², cut into the south roof slope.'],
-    ['Roof terrace on the café building, about 67 m²', 'Large roof terrace', 'Over the bridge to the west: the roof of the café building is a terrace of about 67 m² with planters, bistro tables, a long table and loungers.']
+    ['Technical roof: heat pumps and solar panels', 'Technical roof', 'The roof of the café building carries heat pumps and solar panels; the solar power keeps the energy costs of the student rooms low.']
   ];
   function buildS7Walk() {
     var out = [];
@@ -4081,7 +4135,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
     ['Student room 3.06', 'Student room, level +3', 'Ten more rooms on the floor above, 12.5 m² each.'],
     ['Community kitchen and dining hall', 'Community kitchen', 'One 132 m² kitchen for all residents, under the ridge.'],
     ['Roof terrace, about 14 m²', 'Roof terrace by the kitchen', 'A terrace cut into the south roof slope.'],
-    ['Roof terrace on the café building, about 67 m²', 'Large roof terrace', '67 m² on top of the café building.']
+    ['Technical roof: heat pumps and solar panels', 'Technical roof', 'Heat pumps and solar panels on the café building.']
   ];
   function buildExplodeShots() {
     var S = [], ty = 7 + (stackH / 2 - 7), d = 74 + stackH * 0.9, EC = V3(8, ty, 0), EP = V3(8 + 0.6 * d, ty + 0.25 * d, 0.75 * d), v = new T.Vector3();
@@ -4204,7 +4258,7 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
   el('tourSpeed').addEventListener('click', function () { tour.speed = tour.speed === 1 ? 0.7 : (tour.speed === 0.7 ? 1.5 : 1); this.textContent = tour.speed + '×'; });
   window.addEventListener('keyup', function (e) { if (tour.on && e.code === 'Space') e.preventDefault(); });
   window.addEventListener('keydown', function (e) {
-    if (!tour.on) { if (e.code === 'KeyT' && !walk && !/INPUT|SELECT|TEXTAREA/.test((e.target || {}).tagName || '')) tourStart('s5'); return; }
+    if (!tour.on) { return; }
     if (e.code === 'Space') { e.preventDefault(); tourPause(); }
     else if (e.code === 'ArrowRight') { e.preventDefault(); tourGo(tour.i + 1); }
     else if (e.code === 'ArrowLeft') { e.preventDefault(); tourGo(tour.i - 1); }
@@ -4275,11 +4329,16 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
       if (k < 1) requestAnimationFrame(step); else exAnim = null;
     })(start);
   }
+  function setHall(k) {
+    var box = document.getElementById('hallModes'), b = box && box.querySelector('[data-hall="' + k + '"]');
+    if (b) b.click();
+  }
   function embedCmd(m) {
     if (!m || !m.cmd) return;
     if (m.cmd === 'rotate') { if (controls.autoRotate !== undefined) { leaveWalk(); if (tour.on) tourStop(); controls.autoRotate = !!m.v; } return; }
     if (m.cmd !== 'labels' && window.S7STOPSPIN) window.S7STOPSPIN();
     if (m.cmd !== 'labels') exAnim = null;   // a running explode animation gives way to any new command
+    if (m.cmd === 'hall') { setHall(m.v); return; }
     if (m.cmd !== 'tour' && tour.on) tourStop();
     if (m.cmd === 'view') {
       leaveWalk();
@@ -4347,6 +4406,21 @@ body.comparing #tourStart2,body.comparing #tourStart4,body.comparing #tourStart6
   })();
 })();
 
+</script>
+
+<script>
+/* submission version: view only. Tours, scenarios, comparison, walking, section cut and surroundings are switched off. */
+(function () {
+  function hideSec(id) { var e = document.getElementById(id); if (!e) return; var s = e.closest('section'); (s || e).style.display = 'none'; }
+  ['tourStart7', 'tabs', 'roomSel', 'detailsWrap'].forEach(hideSec);
+  // "Other" section: keep only the Labels switch
+  ['ctx', 'dataOn', 'peopleOn'].forEach(function (id) { var e = document.getElementById(id); if (e && e.parentNode) e.parentNode.style.display = 'none'; });
+  var lb = document.getElementById('labelsOn'); if (lb) { var sec = lb.closest('section'); if (sec) { var h = sec.querySelector('h2'); if (h) h.textContent = 'Labels'; } lb.parentNode.lastChild.textContent = ' Show labels'; }
+  document.querySelectorAll('[id^="tourStart"], #cmpBtn, #cmpLayer, [data-mode="section"]').forEach(function (e) { e.style.display = 'none'; });
+  var st = document.createElement('style');
+  st.textContent = 'body.touring *{} #tourStart,#tourStart2,#tourStart3,#tourStart4,#tourStart5,#tourStart6,#tourStart7{display:none!important} #dataBtn,#navZoomLbl,#navPad{display:none!important}';
+  document.head.appendChild(st);
+})();
 </script>
 </body>
 </html>
