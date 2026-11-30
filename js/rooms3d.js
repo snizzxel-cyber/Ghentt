@@ -381,15 +381,19 @@
   B.hallEvents = function (g) { return hall(g, 'events'); };
   B.hallReception = function (g) { return hall(g, 'reception'); };
   function hall(g, mode) {
+    var only = !!window.S7_HALL_ONLY;
     var CX = 10.75, w = sub(g, -CX, 0, 0), R = (window.S7_ROOMS || []).filter(function (r) { return r.lv === 'Ground floor' && r.x0 > -7.95; });
     var TR = window.S7_TRACE || { classes: [], columns: [] };
     // floors: the tiled floor of nave and aisles, the levelled choir in wood
+    if (only) { tiledFloor(w, 27.4, 10.2, 13.5, 0, 0); box(w, 27.4, 0.3, 10.2, 13.5, -0.36, 0, K.slab).castShadow = false; }
+    else {
     tiledFloor(w, 29.1, 17.3, 14.55, 0, 0);
     box(w, 7.6, 0.06, 8.8, -3.8, -0.06, 0, 0xb08d5e).castShadow = false;
     box(w, 37.2, 0.25, 24.4, 10.75, -0.31, 0, K.slab).castShadow = false;
+    }
     // existing walls, traced from the study plans, cut at 1.3 m so the rooms can be seen
     TR.classes.forEach(function (c) {
-      if (['aisle', 'choir', 'chapel'].indexOf(c.name) < 0) return;
+      if (only || ['aisle', 'choir', 'chapel'].indexOf(c.name) < 0) return;
       c.polys.forEach(function (p) {
         var sh = new T.Shape(p.o.map(function (q) { return new T.Vector2(q[0], -q[1]); }));
         var geo = new T.ExtrudeGeometry(sh, { depth: 1.3, bevelEnabled: false }); geo.rotateX(-Math.PI / 2);
@@ -403,6 +407,7 @@
     });
     var FL = { pub: 0xcfe7e6, learn: 0xf3d5ca, serv: 0xd9e8cf, circ: 0xdfe3e6, cafe: 0xecdcb4 };
     R.forEach(function (r) {
+      if (only && r.type !== 'library2') return;
       var cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2, W = r.x1 - r.x0, D = r.z1 - r.z0, i, k;
       if (r.type === 'library2' && mode !== 'library') {
         // shelf units on castors, parked in two rows at the west end of the hall
@@ -487,8 +492,9 @@
       }
     });
     // people for scale
-    if (mode === 'library') { sitter(w, 4.2, 1.0, Math.PI, K.coral); sitter(w, 11.0, -1.0, 0, K.plum); sitter(w, 17.5, 1.0, Math.PI, K.mustard); person(w, 15.2, 3.3, 2.0, K.teal); } person(w, -3.7, -2.0, Math.PI, K.coral); person(w, 23.0, 6.5, 1.0, K.plum);
+    if (mode === 'library') { sitter(w, 4.2, 1.0, Math.PI, K.coral); sitter(w, 11.0, -1.0, 0, K.plum); sitter(w, 17.5, 1.0, Math.PI, K.mustard); person(w, 15.2, 3.3, 2.0, K.teal); } if (!only) { person(w, -3.7, -2.0, Math.PI, K.coral); person(w, 23.0, 6.5, 1.0, K.plum); }
     tag(w, 'N ↑', 31.0, 0.6, -9.0, 0.5);
+    if (only) return { W: 27.4, D: 10.2, H: 3, view: [0.62, 0.9, 0.78], fit: 0.47, target: [2.75, 0.6, 0] };
     return { W: 37.2, D: 24, H: 3, view: [0.42, 0.95, 1.0], fit: 0.43, target: [0, 0, 0.5] };
   }
 
@@ -796,6 +802,7 @@
   api.tourProgress = function () { return tourCb ? Math.min(1, tourAcc / (2 * Math.PI)) : 0; };
   api.setRotate = function (on) { autoRot = !!on; lastInteract = on ? 0 : performance.now() + 1e9; dirty = true; };
   api.reframe = function () { resize(); if (curKey) show(curKey); };
+  api._hideTags = function () { if (root) root.traverse(function (o) { if (o.isSprite) o.visible = false; }); dirty = true; };   // for still images without labels
   api.setFs = function (on, sx, sy) { fsMode = !!on; shiftPx = on ? (sx || 0) : 0; shiftPy = on ? (sy || 0) : 0; };
   api.toggleRotate = function () { autoRot = !autoRot; lastInteract = autoRot ? 0 : performance.now() + 1e9; dirty = true; return autoRot; };
 })();
