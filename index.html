@@ -635,13 +635,15 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
     </div>
 
     <div class="card nums" id="numbers">
-      <div class="fz-head"><h3>Investment at a glance</h3><span class="tag">Team calculation · Literature adopted</span></div>
+      <div class="fz-head"><h3>Investment at a glance</h3><span class="tag">Team financial plan · 2026 prices</span></div>
       <div class="nums-ctl" id="numCtl">
         <div class="nums-ctl-head"><span>Try your own assumptions</span><button class="btn small" type="button" id="numReset">Reset to team values</button></div>
-        <div class="field"><label for="inRent">Rent per student room</label><div class="row"><input type="range" id="inRent" min="350" max="800" step="10" value="530"><output for="inRent"></output></div></div>
-        <div class="field"><label for="inCafe">Café rent per m²</label><div class="row"><input type="range" id="inCafe" min="8" max="35" step="1" value="18"><output for="inCafe"></output></div></div>
+        <div class="field"><label for="inRent">Rent per student room</label><div class="row"><input type="range" id="inRent" min="300" max="800" step="10" value="460"><output for="inRent"></output></div></div>
+        <div class="field"><label for="inLib">Library rent per m²</label><div class="row"><input type="range" id="inLib" min="5" max="30" step="0.5" value="13"><output for="inLib"></output></div></div>
+        <div class="field"><label for="inCafe">Coffee shop rent per m²</label><div class="row"><input type="range" id="inCafe" min="8" max="35" step="0.5" value="18.5"><output for="inCafe"></output></div></div>
         <div class="field"><label for="inVac">Vacancy and rent loss</label><div class="row"><input type="range" id="inVac" min="0" max="20" step="1" value="0"><output for="inVac"></output></div></div>
-        <div class="field"><label for="inRate">Interest on the loan</label><div class="row"><input type="range" id="inRate" min="1" max="8" step="0.1" value="4"><output for="inRate"></output></div></div>
+        <div class="field"><label for="inIdx">Rent indexation a year</label><div class="row"><input type="range" id="inIdx" min="0" max="4" step="0.25" value="2"><output for="inIdx"></output></div></div>
+        <div class="field"><label for="inRate">Interest on the loan</label><div class="row"><input type="range" id="inRate" min="1" max="8" step="0.1" value="3.5"><output for="inRate"></output></div></div>
         <div class="field"><label for="inEq">Equity share</label><div class="row"><input type="range" id="inEq" min="10" max="100" step="5" value="30"><output for="inEq"></output></div></div>
         <div class="field"><label for="inCost">Building costs vs. plan</label><div class="row"><input type="range" id="inCost" min="-20" max="40" step="5" value="0"><output for="inCost"></output></div></div>
         <div class="field"><label for="inCap">Yield used for the value</label><div class="row"><input type="range" id="inCap" min="3.5" max="8" step="0.25" value="5"><output for="inCap"></output></div></div>
@@ -649,11 +651,11 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
       <div class="nums-tiles" id="numTiles" aria-live="polite"></div>
       <p class="nums-line" id="numLine"></p>
       <div class="usps" aria-label="Why invest">
-        <article><b class="usp-n" id="uspValue"></b><h4 id="uspValueH">A value cushion from day one</h4><p id="uspValueP">Capitalised at a 5% yield, the rent is worth more than the whole investment.</p></article>
-        <article><b class="usp-n" id="uspRent">€530</b><h4>One clear rent</h4><p id="uspRentP">Per room and month for all 20 student rooms: €10,600 a month from housing alone.</p></article>
-        <article><b class="usp-n">2 + 1</b><h4>Two incomes and a public anchor</h4><p>Student rooms and a café pay the rent; a public library brings people in every day.</p></article>
-        <article><b class="usp-n">1930</b><h4>A landmark, not a block</h4><p>A neo-Romanesque church kept as one open space: reuse instead of demolition, in a place people know.</p></article>
-        <article><b class="usp-n">5 min</b><h4>From station and campus</h4><p>A short walk from Gent-Sint-Pieters station and the university campuses, where student demand is highest.</p></article>
+        <article><b class="usp-n" id="uspValue"></b><h4 id="uspValueH">A margin over all capital</h4><p id="uspValueP">After taxes and running costs, the indexed rent is worth more than the building and all interest together.</p></article>
+        <article><b class="usp-n" id="uspRent">€460</b><h4>An affordable rent</h4><p id="uspRentP">Per room and month, plus €75 for energy at cost: €9,200 a month from 20 rooms.</p></article>
+        <article><b class="usp-n">3</b><h4>Three paying tenants</h4><p>Student rooms, the library with its study rooms, and the coffee shop each pay rent.</p></article>
+        <article><b class="usp-n">€0</b><h4>No land to buy</h4><p>The project reuses a church that already stands; the heritage building is the asset.</p></article>
+        <article><b class="usp-n">1930</b><h4>A landmark, not a block</h4><p>A neo-Romanesque church kept as one open space, in a place people know.</p></article>
       </div>
       <div class="nums-bars">
         <div><h4>Where the money goes</h4><div class="nbar" id="barCost"></div><ul class="nkey" id="keyCost"></ul></div>

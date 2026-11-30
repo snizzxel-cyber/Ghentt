@@ -724,21 +724,25 @@
     initFeasibility();
   }
 
-  /* ================= the numbers: the team's calculation, sheet "Literature adopted" (the other sheets are examples only) =================
-     Default values are the spreadsheet's: area × production cost per m², 30 % equity and 70 % loan at 4 %,
-     income from 20 rooms at €530 and the café at €18/m² on 150 m², value at a 5 % yield = yearly income ÷ 5 %.
-     The sliders change these inputs; every number below them follows. */
+  /* ================= the numbers: the team's financial plan (2026 prices) =================
+     Defaults reproduce the plan: production cost per item, 30 % equity and 70 % loan at 3.5 %, interest over the loan term
+     = loan × rate × 10.6 (as in the plan), income from 20 rooms at €460, library and study rooms 310.4 m² at €13/m²,
+     coffee shop 150 m² at €18.50/m². Value = yearly income ÷ 5 %. Indexed at 2 % a year for 20 years, the average year
+     is the 2026 income × 1.02^10; net revenue = 75 % of its capitalised value; margin = net revenue − total capital.
+     Energy (€75 per room and month) is passed on to the tenants at cost and is not counted. */
   function initFeasibility() {
     if (!$('#numbers')) return;
     var C = [   // [item, units, m² per unit, €/m² or lump sum]
-      ['Student rooms', 20, 12, 2800], ['New building', 4, 70, 3136.829375 * 1.29], ['Study rooms', 16, 6.4, 2800],
-      ['Bicycle store', 1, 66.6, 2300], ['Top floor (kitchen)', 1, 132, 4046], ['Terraces', 1, 67 + 13, 2000], ['Lift', 0, 0, 100000]
+      ['Student rooms', 20, 15.5, 2300], ['New building (4 flats)', 4, 70, 3000], ['Study rooms', 16, 6.4, 2300], ['Bicycle store', 1, 66.6, 900],
+      ['Top floor (kitchen and dining)', 1, 132, 3000], ['Terrace', 1, 13, 2000], ['Lift', 0, 0, 100000], ['Library', 1, 208, 1500]
     ];
-    var ROOMS = 20, CAFE_M2 = 150;
+    var ROOMS = 20, LIB_M2 = 310.4, CAFE_M2 = 150, TERM_K = 10.6, NET = 0.75, YEARS = 20, ENERGY = 75;
     var IN = {
       rent: ['#inRent', function (v) { return '€' + v; }],
-      cafe: ['#inCafe', function (v) { return '€' + v; }],
+      lib: ['#inLib', function (v) { return '€' + nf2.format(v).replace(/\.00$/, ''); }],
+      cafe: ['#inCafe', function (v) { return '€' + nf2.format(v).replace(/\.00$/, ''); }],
       vac: ['#inVac', function (v) { return v + '%'; }],
+      idx: ['#inIdx', function (v) { return pct(v, 2); }],
       rate: ['#inRate', function (v) { return pct(v, 1); }],
       eq: ['#inEq', function (v) { return v + '%'; }],
       cost: ['#inCost', function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v) + '%'; }],
@@ -758,36 +762,39 @@
     function upd() {
       var v = {};
       Object.keys(IN).forEach(function (k) { var el = $(IN[k][0]); v[k] = Number(el.value); el.nextElementSibling.textContent = IN[k][1](v[k]); });
-      var f = 1 + v.cost / 100, EQ = v.eq / 100, RATE = v.rate / 100, VAC = v.vac / 100, CAP = v.cap / 100;
+      var f = 1 + v.cost / 100, EQ = v.eq / 100, RATE = v.rate / 100, VAC = v.vac / 100, CAP = v.cap / 100, IDX = v.idx / 100;
       var cost = C.map(function (c) { return (c[1] ? c[1] * c[2] * c[3] : c[3]) * f; }), total = cost.reduce(function (p, q) { return p + q; }, 0);
-      var equity = total * EQ, loan = total - equity, interest = loan * RATE;
-      var rooms = ROOMS * v.rent * 12, cafe = CAFE_M2 * v.cafe * 12, gross = rooms + cafe, loss = gross * VAC, income = gross - loss;
-      var value = income / CAP, cushion = value - total, yieldGross = income / total, left = income - interest, roe = left / equity;
+      var equity = total * EQ, loan = total - equity, interest = loan * RATE * TERM_K, capital = total + interest;
+      var rooms = ROOMS * v.rent * 12, lib = LIB_M2 * v.lib * 12, cafe = CAFE_M2 * v.cafe * 12, gross = rooms + lib + cafe, loss = gross * VAC, income = gross - loss;
+      var value = income / CAP, idxF = Math.pow(1 + IDX, YEARS / 2), avg = income * idxF, valueIdx = avg / CAP, net = valueIdx * NET, margin = net - capital;
       $('#numTiles').innerHTML =
-        '<div><b>' + M(total) + '</b><span>total investment</span></div>' +
+        '<div><b>' + M(total) + '</b><span>production cost, land not included</span></div>' +
+        '<div><b>' + M(capital) + '</b><span>total capital, with ' + K(interest) + ' interest over the loan</span></div>' +
         '<div><b>' + K(income) + '</b><span>rental income a year (' + eur(income / 12) + ' a month' + (VAC ? ', after vacancy' : '') + ')</span></div>' +
-        '<div><b>' + P(yieldGross) + '</b><span>gross yield on the investment</span></div>' +
-        '<div><b>' + M(value) + '</b><span>value of the rent at a ' + pct(v.cap, 2) + ' yield</span></div>' +
-        '<div><b>' + K(interest) + '</b><span>interest a year on a loan of ' + M(loan) + '</span></div>' +
-        '<div><b' + (left < 0 ? ' class="neg"' : '') + '>' + K(left) + '</b><span>left after interest a year, ' + P(roe) + ' on the equity of ' + M(equity) + '</span></div>';
+        '<div><b>' + M(value) + '</b><span>value of the rent at a ' + pct(v.cap, 2) + ' yield, no indexation</span></div>' +
+        '<div><b>' + M(net) + '</b><span>net revenue: 75% of ' + M(valueIdx) + ', the value with ' + pct(v.idx, 2) + ' indexation</span></div>' +
+        '<div><b' + (margin < 0 ? ' class="neg"' : '') + '>' + (margin >= 0 ? '+' : '') + K(margin) + '</b><span>margin: net revenue minus total capital</span></div>';
       var uv = $('#uspValue');
       if (uv) {
-        uv.textContent = (cushion >= 0 ? '+' : '') + K(cushion); uv.classList.toggle('neg', cushion < 0);
-        $('#uspValueH').textContent = cushion >= 0 ? 'A value cushion from day one' : 'No value cushion at these settings';
-        $('#uspValueP').textContent = 'Capitalised at a ' + pct(v.cap, 2) + ' yield, the rent is worth ' + (cushion >= 0 ? 'more' : 'less') + ' than the whole investment.';
+        uv.textContent = (margin >= 0 ? '+' : '') + K(margin); uv.classList.toggle('neg', margin < 0);
+        $('#uspValueH').textContent = margin >= 0 ? 'A margin over all capital' : 'No margin at these settings';
+        $('#uspValueP').textContent = margin >= 0 ? 'After taxes and running costs, the indexed rent is worth more than the building and all interest together.' : 'At these settings the net revenue does not cover the building and the interest.';
         $('#uspRent').textContent = '€' + v.rent;
-        $('#uspRentP').textContent = 'Per room and month for all 20 student rooms: ' + eur(ROOMS * v.rent) + ' a month from housing alone.';
+        $('#uspRentP').textContent = 'Per room and month, plus €' + ENERGY + ' for energy at cost: ' + eur(ROOMS * v.rent) + ' a month from 20 rooms.';
       }
-      $('#numLine').textContent = 'At a ' + pct(v.cap, 2) + ' yield the yearly rent is worth ' + M(value) + ', about ' + K(Math.abs(cushion)) + (cushion >= 0 ? ' more' : ' less') + ' than the investment of ' + M(total) + '.';
+      $('#numLine').textContent = 'Indexed at ' + pct(v.idx, 2) + ' a year, the rent is worth ' + M(valueIdx) + '. 75% of that, ' + M(net) + ', is ' + K(Math.abs(margin)) +
+        (margin >= 0 ? ' more' : ' less') + ' than the total capital of ' + M(capital) + (margin >= 0 ? ': the scenario is viable.' : '.');
       bar('#barCost', '#keyCost', [
-        ['New building', cost[1], 'var(--c-cafe)', M(cost[1])],
         ['Student and study rooms', cost[0] + cost[2], 'var(--c-live)', M(cost[0] + cost[2])],
-        ['Kitchen and terraces', cost[4] + cost[5], 'var(--c-comm)', M(cost[4] + cost[5])],
+        ['New building', cost[1], 'var(--c-cafe)', M(cost[1])],
+        ['Kitchen floor and terrace', cost[4] + cost[5], 'var(--c-comm)', M(cost[4] + cost[5])],
+        ['Library', cost[7], 'var(--c-pub)', M(cost[7])],
         ['Bicycle store and lift', cost[3] + cost[6], 'var(--c-circ)', M(cost[3] + cost[6])]
       ]);
       var inc = [
         ['20 student rooms at €' + v.rent, rooms * (1 - VAC), 'var(--c-live)', Math.round(rooms / gross * 100) + '%'],
-        ['Café, 150 m² at €' + v.cafe + '/m²', cafe * (1 - VAC), 'var(--c-cafe)', Math.round(cafe / gross * 100) + '%']
+        ['Library and study rooms', lib * (1 - VAC), 'var(--c-pub)', Math.round(lib / gross * 100) + '%'],
+        ['Coffee shop', cafe * (1 - VAC), 'var(--c-cafe)', Math.round(cafe / gross * 100) + '%']
       ];
       if (VAC) inc.push(['Vacancy and rent loss', loss, 'var(--line-2)', '−' + Math.round(VAC * 100) + '%']);
       bar('#barInc', '#keyInc', inc);
@@ -799,22 +806,29 @@
         var what = c[1] ? (c[1] > 1 ? c[1] + ' × ' + nf1.format(c[2]) + ' m² = ' : '') + nf1.format(c[1] * c[2]) + ' m² × €' + nf.format(Math.round(c[3] * f)) + '/m²' : 'lump sum';
         return '<tr><td>' + c[0] + '</td><td>' + what + '</td><td class="r">' + eur(cost[i]) + '</td></tr>';
       }).join('');
+      var sp = function (x) { return eur(x).replace('€-', '−€'); };
       $('#numTable').innerHTML = '<thead><tr><th>Item</th><th>Calculation</th><th class="r">Amount</th></tr></thead><tbody>' + rows +
-        '<tr><th>Total investment</th><td>land not included' + (v.cost ? ', building costs ' + IN.cost[1](v.cost) : '') + '</td><td class="r"><b>' + eur(total) + '</b></td></tr>' +
-        '<tr><td>Equity</td><td>' + v.eq + '%</td><td class="r">' + eur(equity) + '</td></tr>' +
-        '<tr><td>Loan</td><td>' + (100 - v.eq) + '%, at ' + pct(v.rate, 1) + ' a year</td><td class="r">' + eur(loan) + '</td></tr>' +
+        '<tr><th>Production cost</th><td>land €0' + (v.cost ? ', building costs ' + IN.cost[1](v.cost) : '') + '</td><td class="r"><b>' + eur(total) + '</b></td></tr>' +
+        '<tr><td>Equity</td><td>' + v.eq + '%, no return assumed</td><td class="r">' + eur(equity) + '</td></tr>' +
+        '<tr><td>Private loan</td><td>' + (100 - v.eq) + '%, at ' + pct(v.rate, 1) + ' a year</td><td class="r">' + eur(loan) + '</td></tr>' +
+        '<tr><td>Interest over the loan term</td><td>loan × ' + pct(v.rate, 1) + ' × 10.6</td><td class="r">' + eur(interest) + '</td></tr>' +
+        '<tr><th>Total capital</th><td>production cost + interest</td><td class="r"><b>' + eur(capital) + '</b></td></tr>' +
         '<tr><td>Student rooms</td><td>20 × €' + v.rent + ' × 12</td><td class="r">' + eur(rooms) + '</td></tr>' +
-        '<tr><td>Café</td><td>150 m² × €' + v.cafe + ' × 12</td><td class="r">' + eur(cafe) + '</td></tr>' +
+        '<tr><td>Library and study rooms</td><td>310.4 m² × €' + IN.lib[1](v.lib).slice(1) + ' × 12</td><td class="r">' + eur(lib) + '</td></tr>' +
+        '<tr><td>Coffee shop</td><td>150 m² × €' + IN.cafe[1](v.cafe).slice(1) + ' × 12</td><td class="r">' + eur(cafe) + '</td></tr>' +
         (VAC ? '<tr><td>Vacancy and rent loss</td><td>' + v.vac + '% of the rent</td><td class="r">−' + eur(loss) + '</td></tr>' : '') +
-        '<tr><th>Rental income a year</th><td>library not included</td><td class="r"><b>' + eur(income) + '</b></td></tr>' +
-        '<tr><td>Interest a year</td><td>loan × ' + pct(v.rate, 1) + '</td><td class="r">−' + eur(interest) + '</td></tr>' +
-        '<tr><th>Left after interest</th><td>before running costs and repayment</td><td class="r"><b>' + eur(left) + '</b></td></tr>' +
-        '<tr><th>Value at a ' + pct(v.cap, 2) + ' yield</th><td>income ÷ ' + pct(v.cap, 2) + '</td><td class="r"><b>' + eur(value) + '</b></td></tr></tbody>';
+        '<tr><th>Rental income a year</th><td>2026 prices, energy not included</td><td class="r"><b>' + eur(income) + '</b></td></tr>' +
+        '<tr><td>Value at a ' + pct(v.cap, 2) + ' yield</td><td>income ÷ ' + pct(v.cap, 2) + '</td><td class="r">' + eur(value) + '</td></tr>' +
+        '<tr><td>Average year, indexed</td><td>' + pct(v.idx, 2) + ' a year over 20 years</td><td class="r">' + eur(avg) + '</td></tr>' +
+        '<tr><td>Value, indexed</td><td>average year ÷ ' + pct(v.cap, 2) + '</td><td class="r">' + eur(valueIdx) + '</td></tr>' +
+        '<tr><th>Net revenue</th><td>75%, after taxes and running costs</td><td class="r"><b>' + eur(net) + '</b></td></tr>' +
+        '<tr><th>Margin</th><td>net revenue − total capital</td><td class="r"><b>' + sp(margin) + '</b></td></tr>' +
+        '<tr><td>Energy</td><td>€75 × 20 rooms × 12, passed on at cost</td><td class="r">' + eur(ENERGY * ROOMS * 12) + ' a year</td></tr></tbody>';
     }
     Object.keys(IN).forEach(function (k) { $(IN[k][0]).addEventListener('input', upd); });
     $('#numReset').addEventListener('click', function () { Object.keys(IN).forEach(function (k) { $(IN[k][0]).value = defaults[k]; }); upd(); });
     upd();
-    $('#numNote').textContent = 'Source: the team’s own calculation (sheet “Literature adopted”); the sliders start at its values. Land costs are set to zero, the library is not counted as income, and “left after interest” comes before running costs, tax and loan repayment.';
+    $('#numNote').textContent = 'Source: the team’s financial plan, 2026 prices; the sliders start at its values. Land costs are zero. Energy, €75 per room and month, is passed on to the students at cost; the library and the coffee shop pay their own energy.';
   }
 
   /* ================= start ================= */
