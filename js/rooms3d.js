@@ -512,11 +512,14 @@
       box(g, h[0], 0.45, h[1], h[2], 0, h[3], K.pot); box(g, h[0] - 0.1, 0.55, h[1] - 0.1, h[2], 0.45, h[3], K.plant);
     });
     // west wall of the café building: glazed double door, two windows, teal canopy and sign
-    var WC = 0xe4e0d8, FRM = 0x3a424a, H = 3.3, z0 = -3.45, z1 = 3.8;
+    var WC = 0xe4e0d8, FRM = 0x3a424a, H = 3.3, H2 = 6.1, z0 = -3.45, z1 = 3.8;
     function wallZ(a, b, y0, y1) { box(g, 0.3, y1 - y0, b - a, xw + 0.15, y0, (a + b) / 2, WC); }
     wallZ(z0, -2.95, 0, H); wallZ(-1.45, -0.7, 0, H); wallZ(1.1, 1.65, 0, H); wallZ(3.15, z1, 0, H);
     wallZ(-2.95, -1.45, 0, 0.8); wallZ(-2.95, -1.45, 2.4, H); wallZ(1.65, 3.15, 0, 0.8); wallZ(1.65, 3.15, 2.4, H); wallZ(-0.7, 1.1, 2.45, H);
-    box(g, 0.32, 0.06, z1 - z0, xw + 0.15, H, (z0 + z1) / 2, K.wallCut);
+    // upper floor of the café building with two windows, cut at 6.1 m
+    wallZ(z0, z1, H, H2); box(g, 0.32, 0.06, z1 - z0, xw + 0.15, H2, (z0 + z1) / 2, K.wallCut);
+    box(g, 0.34, 0.12, z1 - z0, xw + 0.12, H - 0.06, (z0 + z1) / 2, 0xcfc9bd);
+    [-2.2, 2.4].forEach(function (zc) { box(g, 0.04, 1.5, 1.5, xw - 0.01, 3.95, zc, 0x6f8894); [-0.75, 0, 0.75].forEach(function (o) { box(g, 0.08, 1.5, 0.06, xw - 0.02, 3.95, zc + o, FRM); }); box(g, 0.08, 0.06, 1.56, xw - 0.02, 3.92, zc, FRM); box(g, 0.08, 0.06, 1.56, xw - 0.02, 5.42, zc, FRM); });
     box(g, 0.04, 2.35, 1.7, xw + 0.05, 0.05, 0.2, K.glass, { glass: true });
     [-0.7, 0.2, 1.1].forEach(function (z) { box(g, 0.1, 2.45, 0.06, xw + 0.05, 0, z, FRM); }); box(g, 0.1, 0.06, 1.8, xw + 0.05, 2.4, 0.2, FRM);
     [-2.2, 2.4].forEach(function (zc) {
@@ -532,15 +535,42 @@
     // five bistro tables with two chairs each, two parasols, a standing ledge along the wall
     var t = sub(g, 0, 0, 0); t.position.y = 0.1;
     [[-1.525, -2.2], [0.475, -2.2], [-1.525, 0.2], [0.475, 0.2], [-1.525, 2.5]].forEach(function (p, i) {
-      bistro(t, p[0], p[1], 0.4); chair(t, p[0] - 0.7, p[1], Math.PI / 2, 0xd9c39a, true); chair(t, p[0] + 0.7, p[1], -Math.PI / 2, 0xd9c39a, true);
+      bistro(t, p[0], p[1], 0.4); chair(t, p[0] - 0.7, p[1], Math.PI / 2, 0x3f4a50, true); chair(t, p[0] + 0.7, p[1], -Math.PI / 2, 0x3f4a50, true);
+      cyl(t, 0.045, 0.09, p[0] - 0.14, 0.76, p[1] + 0.05, K.white, 12); if (i % 2 === 0) cyl(t, 0.045, 0.09, p[0] + 0.15, 0.76, p[1] - 0.08, K.white, 12);
       if (i === 0 || i === 3) { cyl(t, 0.03, 2.1, p[0], 0, p[1], K.steel, 8); var um = new T.Mesh(new T.ConeGeometry(1.2, 0.35, 10), mat(i ? 0x2b6f77 : 0xd9a21f)); um.position.set(p[0], 2.27, p[1]); um.castShadow = true; t.add(um); }
     });
     box(t, 0.6, 0.05, 2.4, 2.175, 1.05, -2.1, K.oak); box(t, 0.05, 1.05, 2.2, 2.175, 0, -2.1, K.steel);
+    [-2.8, -1.5].forEach(function (z) { cyl(t, 0.04, 0.12, 2.1, 1.1, z, K.white, 12); });
+    // planters with flowers along the open south edge, a small olive tree by the door, a menu board
+    [[-2.45, 2.95], [-0.6, 2.95], [1.4, 2.95]].forEach(function (q) {
+      box(t, 1.2, 0.42, 0.4, q[0], 0, q[1], K.pot); box(t, 1.1, 0.25, 0.32, q[0], 0.42, q[1], K.plant);
+      [-0.4, -0.13, 0.14, 0.41].forEach(function (o, k) { var b = new T.Mesh(new T.SphereGeometry(0.08, 8, 6), mat([0xd0684a, 0xe0b13a, 0xf3f3ef, 0x7a5c9e][k])); b.position.set(q[0] + o, 0.72, q[1]); t.add(b); });
+    });
+    cyl(t, 0.28, 0.5, 2.35, 0, 2.55, 0xb9b2a6, 16); cyl(t, 0.05, 1.0, 2.35, 0.5, 2.55, 0x6a5642, 8);
+    var crown = new T.Mesh(new T.SphereGeometry(0.55, 14, 10), mat(0x7a9a63)); crown.position.set(2.35, 1.85, 2.55); crown.castShadow = true; t.add(crown);
+    var mb = new T.Mesh(new T.BoxGeometry(0.04, 0.95, 0.6), mat(0x2c3136)); mb.position.set(1.85, 0.46, -0.85); mb.rotation.z = 0.12; mb.castShadow = true; t.add(mb);
+    // festoon lights from the café wall to two posts at the hedge corners
+    [[-3.3, -3.05], [3.25, 3.05]].forEach(function (q) {
+      var z = q[0] > 0 ? 3.05 : -3.05;
+      cyl(t, 0.04, 2.6, -2.95, 0, z, 0x3a424a, 8);
+      for (var k = 0; k <= 16; k++) {
+        var u = k / 16, x = -2.95 + u * (xw - 0.05 + 2.95), y = 2.6 + u * 0.25 - Math.sin(Math.PI * u) * 0.35;
+        var bl = new T.Mesh(new T.SphereGeometry(0.045, 8, 6), mat(0xffd77a, { emis: true })); bl.position.set(x, y, z); t.add(bl);
+        if (k < 16) { var u2 = (k + 1) / 16, x2 = -2.95 + u2 * (xw - 0.05 + 2.95), y2 = 2.6 + u2 * 0.25 - Math.sin(Math.PI * u2) * 0.35, len = Math.hypot(x2 - x, y2 - y);
+          var w = new T.Mesh(new T.BoxGeometry(len, 0.012, 0.012), mat(0x2c3136)); w.position.set((x + x2) / 2, (y + y2) / 2 + 0.04, z); w.rotation.z = Math.atan2(y2 - y, x2 - x); t.add(w); }
+      }
+    });
+    // two trees on the lawn and stepping stones to the open side of the deck
+    [[-3.5, -3.75, 1.2]].forEach(function (q) {
+      cyl(g, 0.09, 1.7, q[0], 0, q[1], 0x6a5642, 8);
+      var c = new T.Mesh(new T.SphereGeometry(q[2], 16, 12), mat(0x5f8a4f)); c.position.set(q[0], 1.7 + q[2] * 0.75, q[1]); c.scale.set(1, 0.85, 1); c.castShadow = true; g.add(c);
+    });
+    [3.45, 3.85].forEach(function (z, k) { box(g, 0.7, 0.04, 0.3, 0.1 + k * 0.15, 0, z, 0xc9c6bf); });
     // guests
     sitter(t, -2.225, -2.2, Math.PI / 2, K.coral); sitter(t, 1.175, 0.2, -Math.PI / 2, K.plum); sitter(t, -0.825, 2.5, -Math.PI / 2, K.mustard);
     person(t, 1.7, -2.4, Math.PI / 2, K.teal); person(t, 1.9, 1.4, -Math.PI / 2, K.coral);
     tag(g, 'Café garden · about 36 m²', -0.6, 3.8, 0.2, 0.36);
-    return { W: 9, D: 8, H: 3.3, view: [-0.85, 0.8, 0.62], fit: 0.72, target: [0, 0.6, 0.1] };
+    return { W: 9, D: 8, H: 3.3, view: [-0.85, 0.66, 0.72], fit: 0.8, target: [-0.1, 1.1, 0.1] };
   };
 
   // café inside on the choir platform, 6.6 × 7.2 m
@@ -729,7 +759,7 @@
   };
 
   /* ================= viewer ================= */
-  var sun, renderer, scene, camera, controls, root, canvas, wrapEl, visible = true, dirty = true, autoRot = true, curKey = null, lastInteract = 0, frames = 0;
+  var hemi, fill, sun, renderer, scene, camera, controls, root, canvas, wrapEl, visible = true, dirty = true, autoRot = true, curKey = null, lastInteract = 0, frames = 0;
   var tourCb = null, tourAcc = 0, lastAz = null, lastT = 0, TURN = 24, fsMode = false, shiftPx = 0, shiftPy = 0;   // show mode: one full turn in TURN seconds, then tourCb()
   function mount(cv, wrap) {
     canvas = cv; wrapEl = wrap || cv.parentNode;
@@ -740,11 +770,11 @@
     renderer.outputEncoding = T.sRGBEncoding;
     scene = new T.Scene();
     camera = new T.PerspectiveCamera(38, 1, 0.1, 400);
-    scene.add(new T.HemisphereLight(0xffffff, 0xb8b0a4, 0.75));
+    hemi = new T.HemisphereLight(0xffffff, 0xb8b0a4, 0.75); scene.add(hemi);
     sun = new T.DirectionalLight(0xfff4e6, 0.75); sun.position.set(8, 16, 10); sun.castShadow = true;
     sun.shadow.mapSize.set(4096, 4096); sun.shadow.camera.left = -24; sun.shadow.camera.right = 24; sun.shadow.camera.top = 24; sun.shadow.camera.bottom = -24; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
     scene.add(sun); scene.add(sun.target);
-    var fill = new T.DirectionalLight(0xdfe9ff, 0.25); fill.position.set(-10, 8, -6); scene.add(fill);
+    fill = new T.DirectionalLight(0xdfe9ff, 0.25); fill.position.set(-10, 8, -6); scene.add(fill);
     if (T.OrbitControls) {
       controls = new T.OrbitControls(camera, cv);
       controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.49; controls.screenSpacePanning = true;
@@ -847,6 +877,10 @@
   api.tourProgress = function () { return tourCb ? Math.min(1, tourAcc / (2 * Math.PI)) : 0; };
   api.setRotate = function (on) { autoRot = !!on; lastInteract = on ? 0 : performance.now() + 1e9; dirty = true; };
   api.reframe = function () { resize(); if (curKey) show(curKey); };
+  api.setStill = function () {   // for slide images: stronger sun, less sky light, so colours and shadows read more clearly
+    hemi.intensity = 0.5; sun.intensity = 1.15; fill.intensity = 0.22;
+    Object.keys(matCache).forEach(function (k) { matCache[k].needsUpdate = true; }); dirty = true;
+  };
   api._hideTags = function () { if (root) root.traverse(function (o) { if (o.isSprite) o.visible = false; }); dirty = true; };   // for still images without labels
   api.setFs = function (on, sx, sy) { fsMode = !!on; shiftPx = on ? (sx || 0) : 0; shiftPy = on ? (sy || 0) : 0; };
   api.toggleRotate = function () { autoRot = !autoRot; lastInteract = autoRot ? 0 : performance.now() + 1e9; dirty = true; return autoRot; };
